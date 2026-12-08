@@ -168,6 +168,10 @@ public partial class FloorPlanner
     FPTile.FACE_WALL_BOTTOM,
     FPTile.WALL_EDGE_BOTTOM_LEFT,
     FPTile.WALL_EDGE_BOTTOM_RIGHT,
+    FPTile.WALL_BOTTOM,
+    FPTile.WALL_BOTTOM_LEFT,
+    FPTile.WALL_BOTTOM_RIGHT,
+    FPTile.WALL_BOTTOM_BOTH,
   ];
 
   /// <summary>The currently active FloorPlanner. Attempting to modify an inactive or already-assembler FloorPlanner is undefined behavior.</summary>
@@ -528,6 +532,9 @@ public partial class FloorPlanner
     {
       tk2dSpriteDefinition newDef = newCollection.spriteDefinitions[i] = originalDefs[i].CopyDefinitionFrom();
       newDef.material = newDef.materialInst = newCollection.materials[newDef.materialId];
+      newDef.metadata.usesAnimSequence = false;
+      newDef.metadata.usesNeighborDependencies = false;
+      newDef.metadata.usesPerTileVFX = false;
     }
 
     // refresh some collection internals
@@ -617,7 +624,7 @@ public partial class FloorPlanner
       int cy = (int)center.y;
       if (w != 16 || h != 16 || cx != 8 || cy != 8)
       {
-        DebugWarn($"{spriteName} is unsuitable as a tile: valid tiles should be 16x16 pixels and centered at 8x8");
+        DebugWarn($"{spriteName} is unsuitable as a tile: valid tiles should be 16x16 pixels and centered at 8x8 (i.e., have a bottom-left tk2d anchor)");
         DebugWarn($" {spriteName} is {w}x{h} pixels and centered at {cx}x{cy}");
       }
     }

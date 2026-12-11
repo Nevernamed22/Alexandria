@@ -15,6 +15,7 @@ using static GlobalDungeonData; // ValidTilesets
     for 1.0:
       - add MODDEDGEON custom tileset and appropriate handlers
       - add some kind of class and dictionary lookup for holding various extra bits of metadata for modded floors
+      - way to add AO tiles manually?
 
     for 1.1:
       - custom shaders / materials on tiles would be nice eventually, but for now they're all stuck with Brave/LitTk2dCustomFalloffCutout
@@ -167,10 +168,10 @@ public partial class FloorPlanner // public API
       int numMaterials = this._allMaterials.Length;
       foreach (int matId in indices)
       {
-        if (matId > 0 && matId < numMaterials)
+        if (matId >= 0 && matId < numMaterials)
           this._activeMaterials.Add(this._allMaterials[matId]);
         else
-          DebugWarn($"attempted to select invalid visual subtype {matId}");
+          DebugWarn($"Attempted to select invalid visual subtype {matId}");
       }
     }
     if (this._activeMaterials.Count == 0)
@@ -178,7 +179,8 @@ public partial class FloorPlanner // public API
       foreach (DungeonMaterial dm in this._allMaterials)
         this._activeMaterials.Add(dm);
     }
-    DebugLog($"Selecting visual subtypes {this._allMaterials}", 1);
+    foreach (DungeonMaterial dm in this._allMaterials)
+      DebugLog($"Selecting visual subtype {this._allMaterials.IndexOf(dm)}", 1);
     return this;
   }
 

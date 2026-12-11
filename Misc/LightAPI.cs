@@ -341,6 +341,7 @@ namespace Alexandria.Misc
             break;
           case VISIBLE:
             this._light.LightRadius = this._radius;
+            this._light.LightIntensity = this._brightness;
             if (!this._usesLifeTime)
               break;
             if (this._lifetime < this._fadeOutStartTime)

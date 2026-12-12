@@ -189,7 +189,7 @@ public partial class FloorPlanner // public API
   {
     foreach (DungeonMaterial dm in this._activeMaterials)
     {
-      DebugLog($"Selecting carpetIsMainFloor == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      DebugLog($"Setting carpetIsMainFloor == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
       dm.carpetIsMainFloor = val;
     }
     return this;
@@ -200,8 +200,41 @@ public partial class FloorPlanner // public API
   {
     foreach (DungeonMaterial dm in this._activeMaterials)
     {
-      DebugLog($"Selecting floorSquareDensity == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      DebugLog($"Setting floorSquareDensity == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
       dm.floorSquareDensity = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the minimum number of unique channels to be placed per room for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetMinChannelPools(int val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting minChannelPools == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.minChannelPools = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the maximum number of unique channels to be placed per room for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetMaxChannelPools(int val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting maxChannelPools == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.maxChannelPools = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the aggressiveness with which Gungeon will retry creating floor channels after failing to place them at invalid locations.</summary>
+  public FloorPlanner SetChannelTenacity(float val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting channelTenacity == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.channelTenacity = val;
     }
     return this;
   }
@@ -253,6 +286,23 @@ public partial class FloorPlanner // public API
       Array.Resize(ref dm.facewallGrids, oldLength + 1);
       dm.facewallGrids[oldLength] = this._currentFacewall;
       dm.usesFacewallGrids = true;
+    }
+    return this;
+  }
+
+  /// <summary>Creates a new set of channel tiles to be used with all currently-active DungeonMaterials (room visual subtypes).</summary>
+  public FloorPlanner CreateNewChannel()
+  {
+    this._currentChannel = FloorPlannerHelpers.CreateEmptyTileIndexGrid();
+    this._channels.Add(this._currentChannel);
+    DebugLog($"Creating new channel", 2);
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Added new channel to {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      int oldLength = dm.channelGrids.Length;
+      Array.Resize(ref dm.channelGrids, oldLength + 1);
+      dm.channelGrids[oldLength] = this._currentChannel;
+      dm.supportsChannels = true;
     }
     return this;
   }
@@ -535,4 +585,48 @@ public partial class FloorPlanner // public API
   public FloorPlanner AddBigFloorTopLeft(string sprite, FPData data = null)                => AddTile(sprite, FPTile.BIG_FLOOR_TOP_LEFT, data);
   public FloorPlanner AddBigFloorBottomRight(string sprite, FPData data = null)            => AddTile(sprite, FPTile.BIG_FLOOR_BOTTOM_RIGHT, data);
   public FloorPlanner AddBigFloorBottomLeft(string sprite, FPData data = null)             => AddTile(sprite, FPTile.BIG_FLOOR_BOTTOM_LEFT, data);
+
+  public FloorPlanner AddChannelCenter(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.CHANNEL_CENTER, data);
+  public FloorPlanner AddChannelBottom(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.CHANNEL_BOTTOM, data);
+  public FloorPlanner AddChannelLeft(string sprite, FPData data = null)                     => AddTile(sprite, FPTile.CHANNEL_LEFT, data);
+  public FloorPlanner AddChannelRight(string sprite, FPData data = null)                    => AddTile(sprite, FPTile.CHANNEL_RIGHT, data);
+  public FloorPlanner AddChannelTop(string sprite, FPData data = null)                      => AddTile(sprite, FPTile.CHANNEL_TOP, data);
+  public FloorPlanner AddChannelBottomLeft(string sprite, FPData data = null)               => AddTile(sprite, FPTile.CHANNEL_BOTTOM_LEFT, data);
+  public FloorPlanner AddChannelBottomRight(string sprite, FPData data = null)              => AddTile(sprite, FPTile.CHANNEL_BOTTOM_RIGHT, data);
+  public FloorPlanner AddChannelTopLeft(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.CHANNEL_TOP_LEFT, data);
+  public FloorPlanner AddChannelTopRight(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_TOP_RIGHT, data);
+  public FloorPlanner AddChannelInnerBottomLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.CHANNEL_INNER_BOTTOM_LEFT, data);
+  public FloorPlanner AddChannelInnerBottomRight(string sprite, FPData data = null)         => AddTile(sprite, FPTile.CHANNEL_INNER_BOTTOM_RIGHT, data);
+  public FloorPlanner AddChannelInnerTopLeft(string sprite, FPData data = null)             => AddTile(sprite, FPTile.CHANNEL_INNER_TOP_LEFT, data);
+  public FloorPlanner AddChannelInnerTopRight(string sprite, FPData data = null)            => AddTile(sprite, FPTile.CHANNEL_INNER_TOP_RIGHT, data);
+  public FloorPlanner AddChannelInnerLeft(string sprite, FPData data = null)                => AddTile(sprite, FPTile.CHANNEL_INNER_LEFT, data);
+  public FloorPlanner AddChannelInnerRight(string sprite, FPData data = null)               => AddTile(sprite, FPTile.CHANNEL_INNER_RIGHT, data);
+  public FloorPlanner AddChannelInnerTop(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_INNER_TOP, data);
+  public FloorPlanner AddChannelInnerBottom(string sprite, FPData data = null)              => AddTile(sprite, FPTile.CHANNEL_INNER_BOTTOM, data);
+  public FloorPlanner AddChannelJointTopLeft(string sprite, FPData data = null)             => AddTile(sprite, FPTile.CHANNEL_JOINT_TOP_LEFT, data);
+  public FloorPlanner AddChannelJointTopRight(string sprite, FPData data = null)            => AddTile(sprite, FPTile.CHANNEL_JOINT_TOP_RIGHT, data);
+  public FloorPlanner AddChannelJointBottomLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.CHANNEL_JOINT_BOTTOM_LEFT, data);
+  public FloorPlanner AddChannelJointBottomRight(string sprite, FPData data = null)         => AddTile(sprite, FPTile.CHANNEL_JOINT_BOTTOM_RIGHT, data);
+  public FloorPlanner AddChannelTeeLeft(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.CHANNEL_TEE_LEFT, data);
+  public FloorPlanner AddChannelTeeRight(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_TEE_RIGHT, data);
+  public FloorPlanner AddChannelTeeTop(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.CHANNEL_TEE_TOP, data);
+  public FloorPlanner AddChannelTeeBottom(string sprite, FPData data = null)                => AddTile(sprite, FPTile.CHANNEL_TEE_BOTTOM, data);
+  public FloorPlanner AddChannelCapLeft(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.CHANNEL_CAP_LEFT, data);
+  public FloorPlanner AddChannelCapRight(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_CAP_RIGHT, data);
+  public FloorPlanner AddChannelCapTop(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.CHANNEL_CAP_TOP, data);
+  public FloorPlanner AddChannelCapBottom(string sprite, FPData data = null)                => AddTile(sprite, FPTile.CHANNEL_CAP_BOTTOM, data);
+  public FloorPlanner AddChannelRightAndTopLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.CHANNEL_RIGHT_AND_TOP_LEFT, data);
+  public FloorPlanner AddChannelRightAndBottomLeft(string sprite, FPData data = null)       => AddTile(sprite, FPTile.CHANNEL_RIGHT_AND_BOTTOM_LEFT, data);
+  public FloorPlanner AddChannelLeftAndTopRight(string sprite, FPData data = null)          => AddTile(sprite, FPTile.CHANNEL_LEFT_AND_TOP_RIGHT, data);
+  public FloorPlanner AddChannelLeftAndBottomRight(string sprite, FPData data = null)       => AddTile(sprite, FPTile.CHANNEL_LEFT_AND_BOTTOM_RIGHT, data);
+  public FloorPlanner AddChannelTopAndBottomLeft(string sprite, FPData data = null)         => AddTile(sprite, FPTile.CHANNEL_TOP_AND_BOTTOM_LEFT, data);
+  public FloorPlanner AddChannelTopAndBottomRight(string sprite, FPData data = null)        => AddTile(sprite, FPTile.CHANNEL_TOP_AND_BOTTOM_RIGHT, data);
+  public FloorPlanner AddChannelBottomAndTopLeft(string sprite, FPData data = null)         => AddTile(sprite, FPTile.CHANNEL_BOTTOM_AND_TOP_LEFT, data);
+  public FloorPlanner AddChannelBottomAndTopRight(string sprite, FPData data = null)        => AddTile(sprite, FPTile.CHANNEL_BOTTOM_AND_TOP_RIGHT, data);
+  public FloorPlanner AddChannelDiagonalTopLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.CHANNEL_DIAGONAL_TOP_LEFT, data);
+  public FloorPlanner AddChannelDiagonalBottomLeft(string sprite, FPData data = null)       => AddTile(sprite, FPTile.CHANNEL_DIAGONAL_BOTTOM_LEFT, data);
+  public FloorPlanner AddChannelJunction(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_JUNCTION, data);
+  public FloorPlanner AddChannelAllSides(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_ALL_SIDES, data);
+  public FloorPlanner AddChannelHorizontal(string sprite, FPData data = null)               => AddTile(sprite, FPTile.CHANNEL_HORIZONTAL, data);
+  public FloorPlanner AddChannelVertical(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_VERTICAL, data);
 }

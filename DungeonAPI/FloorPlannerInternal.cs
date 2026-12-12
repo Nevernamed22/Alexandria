@@ -269,6 +269,50 @@ public partial class FloorPlanner
     BIG_FLOOR_BOTTOM_RIGHT,
     BIG_FLOOR_BOTTOM_LEFT,
 
+    CHANNEL_CENTER,
+    CHANNEL_BOTTOM,
+    CHANNEL_LEFT,
+    CHANNEL_RIGHT,
+    CHANNEL_TOP,
+    CHANNEL_BOTTOM_LEFT,
+    CHANNEL_BOTTOM_RIGHT,
+    CHANNEL_TOP_LEFT,
+    CHANNEL_TOP_RIGHT,
+    CHANNEL_INNER_BOTTOM_LEFT,
+    CHANNEL_INNER_BOTTOM_RIGHT,
+    CHANNEL_INNER_TOP_LEFT,
+    CHANNEL_INNER_TOP_RIGHT,
+    CHANNEL_INNER_LEFT,
+    CHANNEL_INNER_RIGHT,
+    CHANNEL_INNER_TOP,
+    CHANNEL_INNER_BOTTOM,
+    CHANNEL_JOINT_TOP_LEFT,
+    CHANNEL_JOINT_TOP_RIGHT,
+    CHANNEL_JOINT_BOTTOM_LEFT,
+    CHANNEL_JOINT_BOTTOM_RIGHT,
+    CHANNEL_TEE_LEFT,
+    CHANNEL_TEE_RIGHT,
+    CHANNEL_TEE_TOP,
+    CHANNEL_TEE_BOTTOM,
+    CHANNEL_CAP_LEFT,
+    CHANNEL_CAP_RIGHT,
+    CHANNEL_CAP_TOP,
+    CHANNEL_CAP_BOTTOM,
+    CHANNEL_RIGHT_AND_TOP_LEFT,
+    CHANNEL_RIGHT_AND_BOTTOM_LEFT,
+    CHANNEL_LEFT_AND_TOP_RIGHT,
+    CHANNEL_LEFT_AND_BOTTOM_RIGHT,
+    CHANNEL_TOP_AND_BOTTOM_LEFT,
+    CHANNEL_TOP_AND_BOTTOM_RIGHT,
+    CHANNEL_BOTTOM_AND_TOP_LEFT,
+    CHANNEL_BOTTOM_AND_TOP_RIGHT,
+    CHANNEL_DIAGONAL_BOTTOM_LEFT,
+    CHANNEL_DIAGONAL_TOP_LEFT,
+    CHANNEL_JUNCTION,
+    CHANNEL_ALL_SIDES,
+    CHANNEL_HORIZONTAL,
+    CHANNEL_VERTICAL,
+
     // multi-tile types
     PIT_WALL_HIGH_ALL,
     // special value indicating we have a raw callback function to select a specific grid from the DungeonMaterial
@@ -349,6 +393,9 @@ public partial class FloorPlanner
   /// <summary>Accessor for _currentFacewall that raises an exception if it's invalid.</summary>
   private FacewallIndexGridDefinition _Facewall => (_currentFacewall != null) ? _currentFacewall :
     throw new FieldAccessException("attempted to add a facewall tile without an active facewall");
+  /// <summary>Accessor for _currentChannel that raises an exception if it's invalid.</summary>
+  private TileIndexGrid _Channel => (_currentChannel != null) ? _currentChannel :
+    throw new FieldAccessException("attempted to add a channel tile without an active channel");
 
   private TilesetFlagType _processedFlags = 0;
   private bool[] _processedSpecialFlags = new bool[(int)FPTile.LAST];
@@ -365,6 +412,8 @@ public partial class FloorPlanner
   private TileIndexGrid _currentCarpet = null;
   private List<FacewallIndexGridDefinition> _facewalls = new();
   private FacewallIndexGridDefinition _currentFacewall = null;
+  private List<TileIndexGrid> _channels = new();
+  private TileIndexGrid _currentChannel = null;
   private bool _unifyMaterials = true;
   private int _debugLevel = 0;
 
@@ -1213,6 +1262,50 @@ public partial class FloorPlanner
     tps[(int)FPTile.BIG_FLOOR_BOTTOM_RIGHT]          = new(processor: ProcessBIG_FLOOR_BOTTOM_RIGHT);
     tps[(int)FPTile.BIG_FLOOR_BOTTOM_LEFT]           = new(processor: ProcessBIG_FLOOR_BOTTOM_LEFT);
 
+    tps[(int)FPTile.CHANNEL_CENTER]                  = new(processor: ProcessCHANNEL_CENTER);
+    tps[(int)FPTile.CHANNEL_BOTTOM]                  = new(processor: ProcessCHANNEL_BOTTOM);
+    tps[(int)FPTile.CHANNEL_LEFT]                    = new(processor: ProcessCHANNEL_LEFT);
+    tps[(int)FPTile.CHANNEL_RIGHT]                   = new(processor: ProcessCHANNEL_RIGHT);
+    tps[(int)FPTile.CHANNEL_TOP]                     = new(processor: ProcessCHANNEL_TOP);
+    tps[(int)FPTile.CHANNEL_BOTTOM_LEFT]             = new(processor: ProcessCHANNEL_BOTTOM_LEFT);
+    tps[(int)FPTile.CHANNEL_BOTTOM_RIGHT]            = new(processor: ProcessCHANNEL_BOTTOM_RIGHT);
+    tps[(int)FPTile.CHANNEL_TOP_LEFT]                = new(processor: ProcessCHANNEL_TOP_LEFT);
+    tps[(int)FPTile.CHANNEL_TOP_RIGHT]               = new(processor: ProcessCHANNEL_TOP_RIGHT);
+    tps[(int)FPTile.CHANNEL_INNER_BOTTOM_LEFT]       = new(processor: ProcessCHANNEL_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.CHANNEL_INNER_BOTTOM_RIGHT]      = new(processor: ProcessCHANNEL_INNER_BOTTOM_RIGHT);
+    tps[(int)FPTile.CHANNEL_INNER_TOP_LEFT]          = new(processor: ProcessCHANNEL_INNER_TOP_LEFT);
+    tps[(int)FPTile.CHANNEL_INNER_TOP_RIGHT]         = new(processor: ProcessCHANNEL_INNER_TOP_RIGHT);
+    tps[(int)FPTile.CHANNEL_INNER_LEFT]              = new(processor: ProcessCHANNEL_INNER_LEFT);
+    tps[(int)FPTile.CHANNEL_INNER_RIGHT]             = new(processor: ProcessCHANNEL_INNER_RIGHT);
+    tps[(int)FPTile.CHANNEL_INNER_TOP]               = new(processor: ProcessCHANNEL_INNER_TOP);
+    tps[(int)FPTile.CHANNEL_INNER_BOTTOM]            = new(processor: ProcessCHANNEL_INNER_BOTTOM);
+    tps[(int)FPTile.CHANNEL_JOINT_TOP_LEFT]          = new(processor: ProcessCHANNEL_JOINT_TOP_LEFT);
+    tps[(int)FPTile.CHANNEL_JOINT_TOP_RIGHT]         = new(processor: ProcessCHANNEL_JOINT_TOP_RIGHT);
+    tps[(int)FPTile.CHANNEL_JOINT_BOTTOM_LEFT]       = new(processor: ProcessCHANNEL_JOINT_BOTTOM_LEFT);
+    tps[(int)FPTile.CHANNEL_JOINT_BOTTOM_RIGHT]      = new(processor: ProcessCHANNEL_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.CHANNEL_TEE_LEFT]                = new(processor: ProcessCHANNEL_TEE_LEFT);
+    tps[(int)FPTile.CHANNEL_TEE_RIGHT]               = new(processor: ProcessCHANNEL_TEE_RIGHT);
+    tps[(int)FPTile.CHANNEL_TEE_TOP]                 = new(processor: ProcessCHANNEL_TEE_TOP);
+    tps[(int)FPTile.CHANNEL_TEE_BOTTOM]              = new(processor: ProcessCHANNEL_TEE_BOTTOM);
+    tps[(int)FPTile.CHANNEL_CAP_LEFT]                = new(processor: ProcessCHANNEL_CAP_LEFT);
+    tps[(int)FPTile.CHANNEL_CAP_RIGHT]               = new(processor: ProcessCHANNEL_CAP_RIGHT);
+    tps[(int)FPTile.CHANNEL_CAP_TOP]                 = new(processor: ProcessCHANNEL_CAP_TOP);
+    tps[(int)FPTile.CHANNEL_CAP_BOTTOM]              = new(processor: ProcessCHANNEL_CAP_BOTTOM);
+    tps[(int)FPTile.CHANNEL_RIGHT_AND_TOP_LEFT]      = new(processor: ProcessCHANNEL_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.CHANNEL_RIGHT_AND_BOTTOM_LEFT]   = new(processor: ProcessCHANNEL_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.CHANNEL_LEFT_AND_TOP_RIGHT]      = new(processor: ProcessCHANNEL_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.CHANNEL_LEFT_AND_BOTTOM_RIGHT]   = new(processor: ProcessCHANNEL_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.CHANNEL_TOP_AND_BOTTOM_LEFT]     = new(processor: ProcessCHANNEL_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.CHANNEL_TOP_AND_BOTTOM_RIGHT]    = new(processor: ProcessCHANNEL_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.CHANNEL_BOTTOM_AND_TOP_LEFT]     = new(processor: ProcessCHANNEL_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.CHANNEL_BOTTOM_AND_TOP_RIGHT]    = new(processor: ProcessCHANNEL_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.CHANNEL_DIAGONAL_TOP_LEFT]       = new(processor: ProcessCHANNEL_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.CHANNEL_DIAGONAL_BOTTOM_LEFT]    = new(processor: ProcessCHANNEL_DIAGONAL_BOTTOM_LEFT);
+    tps[(int)FPTile.CHANNEL_JUNCTION]                = new(processor: ProcessCHANNEL_JUNCTION);
+    tps[(int)FPTile.CHANNEL_ALL_SIDES]               = new(processor: ProcessCHANNEL_ALL_SIDES);
+    tps[(int)FPTile.CHANNEL_HORIZONTAL]              = new(processor: ProcessCHANNEL_HORIZONTAL);
+    tps[(int)FPTile.CHANNEL_VERTICAL]                = new(processor: ProcessCHANNEL_VERTICAL);
+
     // multi-tile processors
     tps[(int)FPTile.PIT_WALL_HIGH_ALL]               = new(materialProcessor: ProcessMaterialPIT_WALL_HIGH_ALL);
 
@@ -1911,6 +2004,135 @@ public partial class FloorPlanner
 
   private static void ProcessBIG_FLOOR_BOTTOM_LEFT(int index, bool needsInit)
     => _ActiveFP._FloorPattern.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_CENTER(int index, bool needsInit)
+    => _ActiveFP._Channel.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TOP(int index, bool needsInit)
+    => _ActiveFP._Channel.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_TOP(int index, bool needsInit)
+    => _ActiveFP._Channel.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_INNER_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Channel.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_JOINT_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_JOINT_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.topRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_JOINT_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_JOINT_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TEE_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TEE_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TEE_TOP(int index, bool needsInit)
+    => _ActiveFP._Channel.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TEE_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Channel.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_CAP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_CAP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.rightCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_CAP_TOP(int index, bool needsInit)
+    => _ActiveFP._Channel.topCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_CAP_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Channel.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_RIGHT_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_RIGHT_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_LEFT_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_LEFT_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TOP_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_TOP_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_BOTTOM_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_BOTTOM_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Channel.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_DIAGONAL_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_DIAGONAL_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Channel.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_JUNCTION(int index, bool needsInit)
+    => _ActiveFP._Channel.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_ALL_SIDES(int index, bool needsInit)
+    => _ActiveFP._Channel.allSidesIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_HORIZONTAL(int index, bool needsInit)
+    => _ActiveFP._Channel.horizontalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCHANNEL_VERTICAL(int index, bool needsInit)
+    => _ActiveFP._Channel.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   // handlers for Add___All() functions that operate on multiple tiles at once
 

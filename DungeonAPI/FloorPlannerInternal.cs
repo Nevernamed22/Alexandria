@@ -80,61 +80,184 @@ public partial class FloorPlanner
     PIT_FLOOR_HIGH,
     PIT_FLOOR_LOW,
 
-    FLOOR_BORDER_RIGHT,
-    FLOOR_BORDER_LEFT,
-    FLOOR_BORDER_TOP,
+    FLOOR_BORDER_CENTER,
     FLOOR_BORDER_BOTTOM,
-    FLOOR_BORDER_TOP_RIGHT,
-    FLOOR_BORDER_TOP_LEFT,
-    FLOOR_BORDER_BOTTOM_RIGHT,
+    FLOOR_BORDER_LEFT,
+    FLOOR_BORDER_RIGHT,
+    FLOOR_BORDER_TOP,
     FLOOR_BORDER_BOTTOM_LEFT,
-    FLOOR_BORDER_INNER_TOP_RIGHT,
-    FLOOR_BORDER_INNER_TOP_LEFT,
-    FLOOR_BORDER_INNER_BOTTOM_RIGHT,
+    FLOOR_BORDER_BOTTOM_RIGHT,
+    FLOOR_BORDER_TOP_LEFT,
+    FLOOR_BORDER_TOP_RIGHT,
     FLOOR_BORDER_INNER_BOTTOM_LEFT,
+    FLOOR_BORDER_INNER_BOTTOM_RIGHT,
+    FLOOR_BORDER_INNER_TOP_LEFT,
+    FLOOR_BORDER_INNER_TOP_RIGHT,
+    FLOOR_BORDER_INNER_LEFT,
+    FLOOR_BORDER_INNER_RIGHT,
+    FLOOR_BORDER_INNER_TOP,
+    FLOOR_BORDER_INNER_BOTTOM,
+    FLOOR_BORDER_JOINT_TOP_LEFT,
+    FLOOR_BORDER_JOINT_TOP_RIGHT,
+    FLOOR_BORDER_JOINT_BOTTOM_LEFT,
+    FLOOR_BORDER_JOINT_BOTTOM_RIGHT,
+    FLOOR_BORDER_TEE_LEFT,
+    FLOOR_BORDER_TEE_RIGHT,
+    FLOOR_BORDER_TEE_TOP,
+    FLOOR_BORDER_TEE_BOTTOM,
+    FLOOR_BORDER_CAP_LEFT,
+    FLOOR_BORDER_CAP_RIGHT,
+    FLOOR_BORDER_CAP_TOP,
+    FLOOR_BORDER_CAP_BOTTOM,
+    FLOOR_BORDER_RIGHT_AND_TOP_LEFT,
+    FLOOR_BORDER_RIGHT_AND_BOTTOM_LEFT,
+    FLOOR_BORDER_LEFT_AND_TOP_RIGHT,
+    FLOOR_BORDER_LEFT_AND_BOTTOM_RIGHT,
+    FLOOR_BORDER_TOP_AND_BOTTOM_LEFT,
+    FLOOR_BORDER_TOP_AND_BOTTOM_RIGHT,
+    FLOOR_BORDER_BOTTOM_AND_TOP_LEFT,
+    FLOOR_BORDER_BOTTOM_AND_TOP_RIGHT,
+    FLOOR_BORDER_DIAGONAL_BOTTOM_LEFT,
+    FLOOR_BORDER_DIAGONAL_TOP_LEFT,
+    FLOOR_BORDER_JUNCTION,
+    FLOOR_BORDER_ALL_SIDES,
+    FLOOR_BORDER_HORIZONTAL,
+    FLOOR_BORDER_VERTICAL,
 
-    PIT_BORDER_RIGHT,
-    PIT_BORDER_LEFT,
-    PIT_BORDER_TOP,
+    PIT_BORDER_CENTER,
     PIT_BORDER_BOTTOM,
-    PIT_BORDER_TOP_RIGHT,
-    PIT_BORDER_TOP_LEFT,
-    PIT_BORDER_BOTTOM_RIGHT,
+    PIT_BORDER_LEFT,
+    PIT_BORDER_RIGHT,
+    PIT_BORDER_TOP,
     PIT_BORDER_BOTTOM_LEFT,
-    PIT_BORDER_INNER_TOP_RIGHT,
-    PIT_BORDER_INNER_TOP_LEFT,
-    PIT_BORDER_INNER_BOTTOM_RIGHT,
+    PIT_BORDER_BOTTOM_RIGHT,
+    PIT_BORDER_TOP_LEFT,
+    PIT_BORDER_TOP_RIGHT,
     PIT_BORDER_INNER_BOTTOM_LEFT,
+    PIT_BORDER_INNER_BOTTOM_RIGHT,
+    PIT_BORDER_INNER_TOP_LEFT,
+    PIT_BORDER_INNER_TOP_RIGHT,
+    PIT_BORDER_INNER_LEFT,
+    PIT_BORDER_INNER_RIGHT,
+    PIT_BORDER_INNER_TOP,
+    PIT_BORDER_INNER_BOTTOM,
+    PIT_BORDER_JOINT_TOP_LEFT,
+    PIT_BORDER_JOINT_TOP_RIGHT,
+    PIT_BORDER_JOINT_BOTTOM_LEFT,
+    PIT_BORDER_JOINT_BOTTOM_RIGHT,
+    PIT_BORDER_TEE_LEFT,
+    PIT_BORDER_TEE_RIGHT,
+    PIT_BORDER_TEE_TOP,
+    PIT_BORDER_TEE_BOTTOM,
+    PIT_BORDER_CAP_LEFT,
+    PIT_BORDER_CAP_RIGHT,
+    PIT_BORDER_CAP_TOP,
+    PIT_BORDER_CAP_BOTTOM,
+    PIT_BORDER_RIGHT_AND_TOP_LEFT,
+    PIT_BORDER_RIGHT_AND_BOTTOM_LEFT,
+    PIT_BORDER_LEFT_AND_TOP_RIGHT,
+    PIT_BORDER_LEFT_AND_BOTTOM_RIGHT,
+    PIT_BORDER_TOP_AND_BOTTOM_LEFT,
+    PIT_BORDER_TOP_AND_BOTTOM_RIGHT,
+    PIT_BORDER_BOTTOM_AND_TOP_LEFT,
+    PIT_BORDER_BOTTOM_AND_TOP_RIGHT,
+    PIT_BORDER_DIAGONAL_BOTTOM_LEFT,
+    PIT_BORDER_DIAGONAL_TOP_LEFT,
+    PIT_BORDER_JUNCTION,
+    PIT_BORDER_ALL_SIDES,
+    PIT_BORDER_HORIZONTAL,
+    PIT_BORDER_VERTICAL,
 
-    PIT_OVERHANG_RIGHT,
-    PIT_OVERHANG_LEFT,
-    PIT_OVERHANG_TOP,
+    PIT_OVERHANG_CENTER,
     PIT_OVERHANG_BOTTOM,
-    PIT_OVERHANG_TOP_RIGHT,
-    PIT_OVERHANG_TOP_LEFT,
-    PIT_OVERHANG_BOTTOM_RIGHT,
+    PIT_OVERHANG_LEFT,
+    PIT_OVERHANG_RIGHT,
+    PIT_OVERHANG_TOP,
     PIT_OVERHANG_BOTTOM_LEFT,
-    PIT_OVERHANG_INNER_TOP_RIGHT,
-    PIT_OVERHANG_INNER_TOP_LEFT,
-    PIT_OVERHANG_INNER_BOTTOM_RIGHT,
+    PIT_OVERHANG_BOTTOM_RIGHT,
+    PIT_OVERHANG_TOP_LEFT,
+    PIT_OVERHANG_TOP_RIGHT,
     PIT_OVERHANG_INNER_BOTTOM_LEFT,
+    PIT_OVERHANG_INNER_BOTTOM_RIGHT,
+    PIT_OVERHANG_INNER_TOP_LEFT,
+    PIT_OVERHANG_INNER_TOP_RIGHT,
+    PIT_OVERHANG_INNER_LEFT,
+    PIT_OVERHANG_INNER_RIGHT,
+    PIT_OVERHANG_INNER_TOP,
+    PIT_OVERHANG_INNER_BOTTOM,
+    PIT_OVERHANG_JOINT_TOP_LEFT,
+    PIT_OVERHANG_JOINT_TOP_RIGHT,
+    PIT_OVERHANG_JOINT_BOTTOM_LEFT,
+    PIT_OVERHANG_JOINT_BOTTOM_RIGHT,
+    PIT_OVERHANG_TEE_LEFT,
+    PIT_OVERHANG_TEE_RIGHT,
+    PIT_OVERHANG_TEE_TOP,
+    PIT_OVERHANG_TEE_BOTTOM,
+    PIT_OVERHANG_CAP_LEFT,
+    PIT_OVERHANG_CAP_RIGHT,
+    PIT_OVERHANG_CAP_TOP,
+    PIT_OVERHANG_CAP_BOTTOM,
+    PIT_OVERHANG_RIGHT_AND_TOP_LEFT,
+    PIT_OVERHANG_RIGHT_AND_BOTTOM_LEFT,
+    PIT_OVERHANG_LEFT_AND_TOP_RIGHT,
+    PIT_OVERHANG_LEFT_AND_BOTTOM_RIGHT,
+    PIT_OVERHANG_TOP_AND_BOTTOM_LEFT,
+    PIT_OVERHANG_TOP_AND_BOTTOM_RIGHT,
+    PIT_OVERHANG_BOTTOM_AND_TOP_LEFT,
+    PIT_OVERHANG_BOTTOM_AND_TOP_RIGHT,
+    PIT_OVERHANG_DIAGONAL_BOTTOM_LEFT,
+    PIT_OVERHANG_DIAGONAL_TOP_LEFT,
+    PIT_OVERHANG_JUNCTION,
+    PIT_OVERHANG_ALL_SIDES,
+    PIT_OVERHANG_HORIZONTAL,
+    PIT_OVERHANG_VERTICAL,
 
     FACE_WALL_TOP,
     FACE_WALL_BOTTOM,
 
     CARPET_CENTER,
-    CARPET_RIGHT,
-    CARPET_LEFT,
-    CARPET_TOP,
     CARPET_BOTTOM,
-    CARPET_TOP_RIGHT,
-    CARPET_TOP_LEFT,
-    CARPET_BOTTOM_RIGHT,
+    CARPET_LEFT,
+    CARPET_RIGHT,
+    CARPET_TOP,
     CARPET_BOTTOM_LEFT,
-    CARPET_INNER_TOP_RIGHT,
-    CARPET_INNER_TOP_LEFT,
-    CARPET_INNER_BOTTOM_RIGHT,
+    CARPET_BOTTOM_RIGHT,
+    CARPET_TOP_LEFT,
+    CARPET_TOP_RIGHT,
     CARPET_INNER_BOTTOM_LEFT,
+    CARPET_INNER_BOTTOM_RIGHT,
+    CARPET_INNER_TOP_LEFT,
+    CARPET_INNER_TOP_RIGHT,
+    CARPET_INNER_LEFT,
+    CARPET_INNER_RIGHT,
+    CARPET_INNER_TOP,
+    CARPET_INNER_BOTTOM,
+    CARPET_JOINT_TOP_LEFT,
+    CARPET_JOINT_TOP_RIGHT,
+    CARPET_JOINT_BOTTOM_LEFT,
+    CARPET_JOINT_BOTTOM_RIGHT,
+    CARPET_TEE_LEFT,
+    CARPET_TEE_RIGHT,
+    CARPET_TEE_TOP,
+    CARPET_TEE_BOTTOM,
+    CARPET_CAP_LEFT,
+    CARPET_CAP_RIGHT,
+    CARPET_CAP_TOP,
+    CARPET_CAP_BOTTOM,
+    CARPET_RIGHT_AND_TOP_LEFT,
+    CARPET_RIGHT_AND_BOTTOM_LEFT,
+    CARPET_LEFT_AND_TOP_RIGHT,
+    CARPET_LEFT_AND_BOTTOM_RIGHT,
+    CARPET_TOP_AND_BOTTOM_LEFT,
+    CARPET_TOP_AND_BOTTOM_RIGHT,
+    CARPET_BOTTOM_AND_TOP_LEFT,
+    CARPET_BOTTOM_AND_TOP_RIGHT,
+    CARPET_DIAGONAL_BOTTOM_LEFT,
+    CARPET_DIAGONAL_TOP_LEFT,
+    CARPET_JUNCTION,
+    CARPET_ALL_SIDES,
+    CARPET_HORIZONTAL,
+    CARPET_VERTICAL,
 
     BIG_FLOOR_CENTER,
     BIG_FLOOR_RIGHT,
@@ -851,6 +974,7 @@ public partial class FloorPlanner
     tps[(int)FPTile.WALL_EDGE_TOP_RIGHT]             = new();
     tps[(int)FPTile.WALL_EDGE_BOTTOM_LEFT]           = new();
     tps[(int)FPTile.WALL_EDGE_BOTTOM_RIGHT]          = new();
+
     tps[(int)FPTile.CEILING_CENTER]                  = new(materialProcessor: ProcessMaterialCEILING_CENTER);
     tps[(int)FPTile.CEILING_BOTTOM]                  = new(materialProcessor: ProcessMaterialCEILING_BOTTOM);
     tps[(int)FPTile.CEILING_LEFT]                    = new(materialProcessor: ProcessMaterialCEILING_LEFT);
@@ -894,66 +1018,191 @@ public partial class FloorPlanner
     tps[(int)FPTile.CEILING_ALL_SIDES]               = new(materialProcessor: ProcessMaterialCEILING_ALL_SIDES);
     tps[(int)FPTile.CEILING_HORIZONTAL]              = new(materialProcessor: ProcessMaterialCEILING_HORIZONTAL);
     tps[(int)FPTile.CEILING_VERTICAL]                = new(materialProcessor: ProcessMaterialCEILING_VERTICAL);
+
     tps[(int)FPTile.PIT_WALL_HIGH]                   = new(materialProcessor: ProcessMaterialPIT_WALL_HIGH);
     tps[(int)FPTile.PIT_WALL_LOW]                    = new(materialProcessor: ProcessMaterialPIT_WALL_LOW);
     tps[(int)FPTile.PIT_FLOOR_HIGH]                  = new(materialProcessor: ProcessMaterialPIT_FLOOR_HIGH);
     tps[(int)FPTile.PIT_FLOOR_LOW]                   = new(materialProcessor: ProcessMaterialPIT_FLOOR_LOW);
 
-    tps[(int)FPTile.FLOOR_BORDER_RIGHT]              = new(materialProcessor: ProcessMaterialFLOOR_BORDER_RIGHT);
-    tps[(int)FPTile.FLOOR_BORDER_LEFT]               = new(materialProcessor: ProcessMaterialFLOOR_BORDER_LEFT);
-    tps[(int)FPTile.FLOOR_BORDER_TOP]                = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP);
-    tps[(int)FPTile.FLOOR_BORDER_BOTTOM]             = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM);
-    tps[(int)FPTile.FLOOR_BORDER_TOP_RIGHT]          = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP_RIGHT);
-    tps[(int)FPTile.FLOOR_BORDER_TOP_LEFT]           = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP_LEFT);
-    tps[(int)FPTile.FLOOR_BORDER_BOTTOM_RIGHT]       = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM_RIGHT);
-    tps[(int)FPTile.FLOOR_BORDER_BOTTOM_LEFT]        = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM_LEFT);
-    tps[(int)FPTile.FLOOR_BORDER_INNER_TOP_RIGHT]    = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_TOP_RIGHT);
-    tps[(int)FPTile.FLOOR_BORDER_INNER_TOP_LEFT]     = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_TOP_LEFT);
-    tps[(int)FPTile.FLOOR_BORDER_INNER_BOTTOM_RIGHT] = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_RIGHT);
-    tps[(int)FPTile.FLOOR_BORDER_INNER_BOTTOM_LEFT]  = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_CENTER]                  = new(materialProcessor: ProcessMaterialFLOOR_BORDER_CENTER);
+    tps[(int)FPTile.FLOOR_BORDER_BOTTOM]                  = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM);
+    tps[(int)FPTile.FLOOR_BORDER_LEFT]                    = new(materialProcessor: ProcessMaterialFLOOR_BORDER_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_RIGHT]                   = new(materialProcessor: ProcessMaterialFLOOR_BORDER_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_TOP]                     = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP);
+    tps[(int)FPTile.FLOOR_BORDER_BOTTOM_LEFT]             = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_BOTTOM_RIGHT]            = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_TOP_LEFT]                = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_TOP_RIGHT]               = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_BOTTOM_LEFT]       = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_TOP_LEFT]          = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_TOP_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_TOP_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_LEFT]              = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_RIGHT]             = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_TOP]               = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_TOP);
+    tps[(int)FPTile.FLOOR_BORDER_INNER_BOTTOM]            = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_BOTTOM);
+    tps[(int)FPTile.FLOOR_BORDER_JOINT_TOP_LEFT]          = new(materialProcessor: ProcessMaterialFLOOR_BORDER_JOINT_TOP_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_JOINT_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialFLOOR_BORDER_JOINT_TOP_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_JOINT_BOTTOM_LEFT]       = new(materialProcessor: ProcessMaterialFLOOR_BORDER_JOINT_BOTTOM_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_JOINT_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialFLOOR_BORDER_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_TEE_LEFT]                = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TEE_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_TEE_RIGHT]               = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TEE_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_TEE_TOP]                 = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TEE_TOP);
+    tps[(int)FPTile.FLOOR_BORDER_TEE_BOTTOM]              = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TEE_BOTTOM);
+    tps[(int)FPTile.FLOOR_BORDER_CAP_LEFT]                = new(materialProcessor: ProcessMaterialFLOOR_BORDER_CAP_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_CAP_RIGHT]               = new(materialProcessor: ProcessMaterialFLOOR_BORDER_CAP_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_CAP_TOP]                 = new(materialProcessor: ProcessMaterialFLOOR_BORDER_CAP_TOP);
+    tps[(int)FPTile.FLOOR_BORDER_CAP_BOTTOM]              = new(materialProcessor: ProcessMaterialFLOOR_BORDER_CAP_BOTTOM);
+    tps[(int)FPTile.FLOOR_BORDER_RIGHT_AND_TOP_LEFT]      = new(materialProcessor: ProcessMaterialFLOOR_BORDER_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_RIGHT_AND_BOTTOM_LEFT]   = new(materialProcessor: ProcessMaterialFLOOR_BORDER_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_LEFT_AND_TOP_RIGHT]      = new(materialProcessor: ProcessMaterialFLOOR_BORDER_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_LEFT_AND_BOTTOM_RIGHT]   = new(materialProcessor: ProcessMaterialFLOOR_BORDER_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_TOP_AND_BOTTOM_LEFT]     = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_TOP_AND_BOTTOM_RIGHT]    = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_BOTTOM_AND_TOP_LEFT]     = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_BOTTOM_AND_TOP_RIGHT]    = new(materialProcessor: ProcessMaterialFLOOR_BORDER_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.FLOOR_BORDER_DIAGONAL_TOP_LEFT]       = new(materialProcessor: ProcessMaterialFLOOR_BORDER_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_DIAGONAL_BOTTOM_LEFT]    = new(materialProcessor: ProcessMaterialFLOOR_BORDER_DIAGONAL_BOTTOM_LEFT);
+    tps[(int)FPTile.FLOOR_BORDER_JUNCTION]                = new(materialProcessor: ProcessMaterialFLOOR_BORDER_JUNCTION);
+    tps[(int)FPTile.FLOOR_BORDER_ALL_SIDES]               = new(materialProcessor: ProcessMaterialFLOOR_BORDER_ALL_SIDES);
+    tps[(int)FPTile.FLOOR_BORDER_HORIZONTAL]              = new(materialProcessor: ProcessMaterialFLOOR_BORDER_HORIZONTAL);
+    tps[(int)FPTile.FLOOR_BORDER_VERTICAL]                = new(materialProcessor: ProcessMaterialFLOOR_BORDER_VERTICAL);
 
-    tps[(int)FPTile.PIT_BORDER_RIGHT]                = new(materialProcessor: ProcessMaterialPIT_BORDER_RIGHT);
-    tps[(int)FPTile.PIT_BORDER_LEFT]                 = new(materialProcessor: ProcessMaterialPIT_BORDER_LEFT);
-    tps[(int)FPTile.PIT_BORDER_TOP]                  = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP);
-    tps[(int)FPTile.PIT_BORDER_BOTTOM]               = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM);
-    tps[(int)FPTile.PIT_BORDER_TOP_RIGHT]            = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP_RIGHT);
-    tps[(int)FPTile.PIT_BORDER_TOP_LEFT]             = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP_LEFT);
-    tps[(int)FPTile.PIT_BORDER_BOTTOM_RIGHT]         = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM_RIGHT);
-    tps[(int)FPTile.PIT_BORDER_BOTTOM_LEFT]          = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM_LEFT);
-    tps[(int)FPTile.PIT_BORDER_INNER_TOP_RIGHT]      = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_TOP_RIGHT);
-    tps[(int)FPTile.PIT_BORDER_INNER_TOP_LEFT]       = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_TOP_LEFT);
-    tps[(int)FPTile.PIT_BORDER_INNER_BOTTOM_RIGHT]   = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_BOTTOM_RIGHT);
-    tps[(int)FPTile.PIT_BORDER_INNER_BOTTOM_LEFT]    = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_BORDER_CENTER]                  = new(materialProcessor: ProcessMaterialPIT_BORDER_CENTER);
+    tps[(int)FPTile.PIT_BORDER_BOTTOM]                  = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM);
+    tps[(int)FPTile.PIT_BORDER_LEFT]                    = new(materialProcessor: ProcessMaterialPIT_BORDER_LEFT);
+    tps[(int)FPTile.PIT_BORDER_RIGHT]                   = new(materialProcessor: ProcessMaterialPIT_BORDER_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_TOP]                     = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP);
+    tps[(int)FPTile.PIT_BORDER_BOTTOM_LEFT]             = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_BORDER_BOTTOM_RIGHT]            = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_TOP_LEFT]                = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP_LEFT);
+    tps[(int)FPTile.PIT_BORDER_TOP_RIGHT]               = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_INNER_BOTTOM_LEFT]       = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_BORDER_INNER_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_INNER_TOP_LEFT]          = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_TOP_LEFT);
+    tps[(int)FPTile.PIT_BORDER_INNER_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_TOP_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_INNER_LEFT]              = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_LEFT);
+    tps[(int)FPTile.PIT_BORDER_INNER_RIGHT]             = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_INNER_TOP]               = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_TOP);
+    tps[(int)FPTile.PIT_BORDER_INNER_BOTTOM]            = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_BOTTOM);
+    tps[(int)FPTile.PIT_BORDER_JOINT_TOP_LEFT]          = new(materialProcessor: ProcessMaterialPIT_BORDER_JOINT_TOP_LEFT);
+    tps[(int)FPTile.PIT_BORDER_JOINT_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialPIT_BORDER_JOINT_TOP_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_JOINT_BOTTOM_LEFT]       = new(materialProcessor: ProcessMaterialPIT_BORDER_JOINT_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_BORDER_JOINT_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialPIT_BORDER_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_TEE_LEFT]                = new(materialProcessor: ProcessMaterialPIT_BORDER_TEE_LEFT);
+    tps[(int)FPTile.PIT_BORDER_TEE_RIGHT]               = new(materialProcessor: ProcessMaterialPIT_BORDER_TEE_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_TEE_TOP]                 = new(materialProcessor: ProcessMaterialPIT_BORDER_TEE_TOP);
+    tps[(int)FPTile.PIT_BORDER_TEE_BOTTOM]              = new(materialProcessor: ProcessMaterialPIT_BORDER_TEE_BOTTOM);
+    tps[(int)FPTile.PIT_BORDER_CAP_LEFT]                = new(materialProcessor: ProcessMaterialPIT_BORDER_CAP_LEFT);
+    tps[(int)FPTile.PIT_BORDER_CAP_RIGHT]               = new(materialProcessor: ProcessMaterialPIT_BORDER_CAP_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_CAP_TOP]                 = new(materialProcessor: ProcessMaterialPIT_BORDER_CAP_TOP);
+    tps[(int)FPTile.PIT_BORDER_CAP_BOTTOM]              = new(materialProcessor: ProcessMaterialPIT_BORDER_CAP_BOTTOM);
+    tps[(int)FPTile.PIT_BORDER_RIGHT_AND_TOP_LEFT]      = new(materialProcessor: ProcessMaterialPIT_BORDER_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.PIT_BORDER_RIGHT_AND_BOTTOM_LEFT]   = new(materialProcessor: ProcessMaterialPIT_BORDER_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_BORDER_LEFT_AND_TOP_RIGHT]      = new(materialProcessor: ProcessMaterialPIT_BORDER_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_LEFT_AND_BOTTOM_RIGHT]   = new(materialProcessor: ProcessMaterialPIT_BORDER_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_TOP_AND_BOTTOM_LEFT]     = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_BORDER_TOP_AND_BOTTOM_RIGHT]    = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_BOTTOM_AND_TOP_LEFT]     = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.PIT_BORDER_BOTTOM_AND_TOP_RIGHT]    = new(materialProcessor: ProcessMaterialPIT_BORDER_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.PIT_BORDER_DIAGONAL_TOP_LEFT]       = new(materialProcessor: ProcessMaterialPIT_BORDER_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.PIT_BORDER_DIAGONAL_BOTTOM_LEFT]    = new(materialProcessor: ProcessMaterialPIT_BORDER_DIAGONAL_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_BORDER_JUNCTION]                = new(materialProcessor: ProcessMaterialPIT_BORDER_JUNCTION);
+    tps[(int)FPTile.PIT_BORDER_ALL_SIDES]               = new(materialProcessor: ProcessMaterialPIT_BORDER_ALL_SIDES);
+    tps[(int)FPTile.PIT_BORDER_HORIZONTAL]              = new(materialProcessor: ProcessMaterialPIT_BORDER_HORIZONTAL);
+    tps[(int)FPTile.PIT_BORDER_VERTICAL]                = new(materialProcessor: ProcessMaterialPIT_BORDER_VERTICAL);
 
-    tps[(int)FPTile.PIT_OVERHANG_RIGHT]              = new(materialProcessor: ProcessMaterialPIT_OVERHANG_RIGHT);
-    tps[(int)FPTile.PIT_OVERHANG_LEFT]               = new(materialProcessor: ProcessMaterialPIT_OVERHANG_LEFT);
-    tps[(int)FPTile.PIT_OVERHANG_TOP]                = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP);
-    tps[(int)FPTile.PIT_OVERHANG_BOTTOM]             = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM);
-    tps[(int)FPTile.PIT_OVERHANG_TOP_RIGHT]          = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP_RIGHT);
-    tps[(int)FPTile.PIT_OVERHANG_TOP_LEFT]           = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP_LEFT);
-    tps[(int)FPTile.PIT_OVERHANG_BOTTOM_RIGHT]       = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM_RIGHT);
-    tps[(int)FPTile.PIT_OVERHANG_BOTTOM_LEFT]        = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM_LEFT);
-    tps[(int)FPTile.PIT_OVERHANG_INNER_TOP_RIGHT]    = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_TOP_RIGHT);
-    tps[(int)FPTile.PIT_OVERHANG_INNER_TOP_LEFT]     = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_TOP_LEFT);
-    tps[(int)FPTile.PIT_OVERHANG_INNER_BOTTOM_RIGHT] = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_RIGHT);
-    tps[(int)FPTile.PIT_OVERHANG_INNER_BOTTOM_LEFT]  = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_CENTER]                  = new(materialProcessor: ProcessMaterialPIT_OVERHANG_CENTER);
+    tps[(int)FPTile.PIT_OVERHANG_BOTTOM]                  = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM);
+    tps[(int)FPTile.PIT_OVERHANG_LEFT]                    = new(materialProcessor: ProcessMaterialPIT_OVERHANG_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_RIGHT]                   = new(materialProcessor: ProcessMaterialPIT_OVERHANG_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_TOP]                     = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP);
+    tps[(int)FPTile.PIT_OVERHANG_BOTTOM_LEFT]             = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_BOTTOM_RIGHT]            = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_TOP_LEFT]                = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_TOP_RIGHT]               = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_BOTTOM_LEFT]       = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_TOP_LEFT]          = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_TOP_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_TOP_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_LEFT]              = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_RIGHT]             = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_TOP]               = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_TOP);
+    tps[(int)FPTile.PIT_OVERHANG_INNER_BOTTOM]            = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_BOTTOM);
+    tps[(int)FPTile.PIT_OVERHANG_JOINT_TOP_LEFT]          = new(materialProcessor: ProcessMaterialPIT_OVERHANG_JOINT_TOP_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_JOINT_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialPIT_OVERHANG_JOINT_TOP_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_JOINT_BOTTOM_LEFT]       = new(materialProcessor: ProcessMaterialPIT_OVERHANG_JOINT_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_JOINT_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialPIT_OVERHANG_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_TEE_LEFT]                = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TEE_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_TEE_RIGHT]               = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TEE_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_TEE_TOP]                 = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TEE_TOP);
+    tps[(int)FPTile.PIT_OVERHANG_TEE_BOTTOM]              = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TEE_BOTTOM);
+    tps[(int)FPTile.PIT_OVERHANG_CAP_LEFT]                = new(materialProcessor: ProcessMaterialPIT_OVERHANG_CAP_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_CAP_RIGHT]               = new(materialProcessor: ProcessMaterialPIT_OVERHANG_CAP_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_CAP_TOP]                 = new(materialProcessor: ProcessMaterialPIT_OVERHANG_CAP_TOP);
+    tps[(int)FPTile.PIT_OVERHANG_CAP_BOTTOM]              = new(materialProcessor: ProcessMaterialPIT_OVERHANG_CAP_BOTTOM);
+    tps[(int)FPTile.PIT_OVERHANG_RIGHT_AND_TOP_LEFT]      = new(materialProcessor: ProcessMaterialPIT_OVERHANG_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_RIGHT_AND_BOTTOM_LEFT]   = new(materialProcessor: ProcessMaterialPIT_OVERHANG_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_LEFT_AND_TOP_RIGHT]      = new(materialProcessor: ProcessMaterialPIT_OVERHANG_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_LEFT_AND_BOTTOM_RIGHT]   = new(materialProcessor: ProcessMaterialPIT_OVERHANG_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_TOP_AND_BOTTOM_LEFT]     = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_TOP_AND_BOTTOM_RIGHT]    = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_BOTTOM_AND_TOP_LEFT]     = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_BOTTOM_AND_TOP_RIGHT]    = new(materialProcessor: ProcessMaterialPIT_OVERHANG_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.PIT_OVERHANG_DIAGONAL_TOP_LEFT]       = new(materialProcessor: ProcessMaterialPIT_OVERHANG_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_DIAGONAL_BOTTOM_LEFT]    = new(materialProcessor: ProcessMaterialPIT_OVERHANG_DIAGONAL_BOTTOM_LEFT);
+    tps[(int)FPTile.PIT_OVERHANG_JUNCTION]                = new(materialProcessor: ProcessMaterialPIT_OVERHANG_JUNCTION);
+    tps[(int)FPTile.PIT_OVERHANG_ALL_SIDES]               = new(materialProcessor: ProcessMaterialPIT_OVERHANG_ALL_SIDES);
+    tps[(int)FPTile.PIT_OVERHANG_HORIZONTAL]              = new(materialProcessor: ProcessMaterialPIT_OVERHANG_HORIZONTAL);
+    tps[(int)FPTile.PIT_OVERHANG_VERTICAL]                = new(materialProcessor: ProcessMaterialPIT_OVERHANG_VERTICAL);
 
     tps[(int)FPTile.FACE_WALL_TOP]                   = new(processor: ProcessFACE_WALL_TOP);
     tps[(int)FPTile.FACE_WALL_BOTTOM]                = new(processor: ProcessFACE_WALL_BOTTOM);
 
-    tps[(int)FPTile.CARPET_CENTER]                   = new(processor: ProcessCARPET_CENTER);
-    tps[(int)FPTile.CARPET_RIGHT]                    = new(processor: ProcessCARPET_RIGHT);
-    tps[(int)FPTile.CARPET_LEFT]                     = new(processor: ProcessCARPET_LEFT);
-    tps[(int)FPTile.CARPET_TOP]                      = new(processor: ProcessCARPET_TOP);
-    tps[(int)FPTile.CARPET_BOTTOM]                   = new(processor: ProcessCARPET_BOTTOM);
-    tps[(int)FPTile.CARPET_TOP_RIGHT]                = new(processor: ProcessCARPET_TOP_RIGHT);
-    tps[(int)FPTile.CARPET_TOP_LEFT]                 = new(processor: ProcessCARPET_TOP_LEFT);
-    tps[(int)FPTile.CARPET_BOTTOM_RIGHT]             = new(processor: ProcessCARPET_BOTTOM_RIGHT);
-    tps[(int)FPTile.CARPET_BOTTOM_LEFT]              = new(processor: ProcessCARPET_BOTTOM_LEFT);
-    tps[(int)FPTile.CARPET_INNER_TOP_RIGHT]          = new(processor: ProcessCARPET_INNER_TOP_RIGHT);
-    tps[(int)FPTile.CARPET_INNER_TOP_LEFT]           = new(processor: ProcessCARPET_INNER_TOP_LEFT);
-    tps[(int)FPTile.CARPET_INNER_BOTTOM_RIGHT]       = new(processor: ProcessCARPET_INNER_BOTTOM_RIGHT);
-    tps[(int)FPTile.CARPET_INNER_BOTTOM_LEFT]        = new(processor: ProcessCARPET_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.CARPET_CENTER]                  = new(processor: ProcessCARPET_CENTER);
+    tps[(int)FPTile.CARPET_BOTTOM]                  = new(processor: ProcessCARPET_BOTTOM);
+    tps[(int)FPTile.CARPET_LEFT]                    = new(processor: ProcessCARPET_LEFT);
+    tps[(int)FPTile.CARPET_RIGHT]                   = new(processor: ProcessCARPET_RIGHT);
+    tps[(int)FPTile.CARPET_TOP]                     = new(processor: ProcessCARPET_TOP);
+    tps[(int)FPTile.CARPET_BOTTOM_LEFT]             = new(processor: ProcessCARPET_BOTTOM_LEFT);
+    tps[(int)FPTile.CARPET_BOTTOM_RIGHT]            = new(processor: ProcessCARPET_BOTTOM_RIGHT);
+    tps[(int)FPTile.CARPET_TOP_LEFT]                = new(processor: ProcessCARPET_TOP_LEFT);
+    tps[(int)FPTile.CARPET_TOP_RIGHT]               = new(processor: ProcessCARPET_TOP_RIGHT);
+    tps[(int)FPTile.CARPET_INNER_BOTTOM_LEFT]       = new(processor: ProcessCARPET_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.CARPET_INNER_BOTTOM_RIGHT]      = new(processor: ProcessCARPET_INNER_BOTTOM_RIGHT);
+    tps[(int)FPTile.CARPET_INNER_TOP_LEFT]          = new(processor: ProcessCARPET_INNER_TOP_LEFT);
+    tps[(int)FPTile.CARPET_INNER_TOP_RIGHT]         = new(processor: ProcessCARPET_INNER_TOP_RIGHT);
+    tps[(int)FPTile.CARPET_INNER_LEFT]              = new(processor: ProcessCARPET_INNER_LEFT);
+    tps[(int)FPTile.CARPET_INNER_RIGHT]             = new(processor: ProcessCARPET_INNER_RIGHT);
+    tps[(int)FPTile.CARPET_INNER_TOP]               = new(processor: ProcessCARPET_INNER_TOP);
+    tps[(int)FPTile.CARPET_INNER_BOTTOM]            = new(processor: ProcessCARPET_INNER_BOTTOM);
+    tps[(int)FPTile.CARPET_JOINT_TOP_LEFT]          = new(processor: ProcessCARPET_JOINT_TOP_LEFT);
+    tps[(int)FPTile.CARPET_JOINT_TOP_RIGHT]         = new(processor: ProcessCARPET_JOINT_TOP_RIGHT);
+    tps[(int)FPTile.CARPET_JOINT_BOTTOM_LEFT]       = new(processor: ProcessCARPET_JOINT_BOTTOM_LEFT);
+    tps[(int)FPTile.CARPET_JOINT_BOTTOM_RIGHT]      = new(processor: ProcessCARPET_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.CARPET_TEE_LEFT]                = new(processor: ProcessCARPET_TEE_LEFT);
+    tps[(int)FPTile.CARPET_TEE_RIGHT]               = new(processor: ProcessCARPET_TEE_RIGHT);
+    tps[(int)FPTile.CARPET_TEE_TOP]                 = new(processor: ProcessCARPET_TEE_TOP);
+    tps[(int)FPTile.CARPET_TEE_BOTTOM]              = new(processor: ProcessCARPET_TEE_BOTTOM);
+    tps[(int)FPTile.CARPET_CAP_LEFT]                = new(processor: ProcessCARPET_CAP_LEFT);
+    tps[(int)FPTile.CARPET_CAP_RIGHT]               = new(processor: ProcessCARPET_CAP_RIGHT);
+    tps[(int)FPTile.CARPET_CAP_TOP]                 = new(processor: ProcessCARPET_CAP_TOP);
+    tps[(int)FPTile.CARPET_CAP_BOTTOM]              = new(processor: ProcessCARPET_CAP_BOTTOM);
+    tps[(int)FPTile.CARPET_RIGHT_AND_TOP_LEFT]      = new(processor: ProcessCARPET_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.CARPET_RIGHT_AND_BOTTOM_LEFT]   = new(processor: ProcessCARPET_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.CARPET_LEFT_AND_TOP_RIGHT]      = new(processor: ProcessCARPET_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.CARPET_LEFT_AND_BOTTOM_RIGHT]   = new(processor: ProcessCARPET_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.CARPET_TOP_AND_BOTTOM_LEFT]     = new(processor: ProcessCARPET_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.CARPET_TOP_AND_BOTTOM_RIGHT]    = new(processor: ProcessCARPET_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.CARPET_BOTTOM_AND_TOP_LEFT]     = new(processor: ProcessCARPET_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.CARPET_BOTTOM_AND_TOP_RIGHT]    = new(processor: ProcessCARPET_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.CARPET_DIAGONAL_TOP_LEFT]       = new(processor: ProcessCARPET_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.CARPET_DIAGONAL_BOTTOM_LEFT]    = new(processor: ProcessCARPET_DIAGONAL_BOTTOM_LEFT);
+    tps[(int)FPTile.CARPET_JUNCTION]                = new(processor: ProcessCARPET_JUNCTION);
+    tps[(int)FPTile.CARPET_ALL_SIDES]               = new(processor: ProcessCARPET_ALL_SIDES);
+    tps[(int)FPTile.CARPET_HORIZONTAL]              = new(processor: ProcessCARPET_HORIZONTAL);
+    tps[(int)FPTile.CARPET_VERTICAL]                = new(processor: ProcessCARPET_VERTICAL);
+
     tps[(int)FPTile.BIG_FLOOR_CENTER]                = new(processor: ProcessBIG_FLOOR_CENTER);
     tps[(int)FPTile.BIG_FLOOR_RIGHT]                 = new(processor: ProcessBIG_FLOOR_RIGHT);
     tps[(int)FPTile.BIG_FLOOR_LEFT]                  = new(processor: ProcessBIG_FLOOR_LEFT);
@@ -1114,113 +1363,392 @@ public partial class FloorPlanner
   private static void ProcessMaterialPIT_FLOOR_LOW(int index, DungeonMaterial material, bool needsInit)
     => material.pitLayoutGrid.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialFLOOR_BORDER_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
-
-  private static void ProcessMaterialFLOOR_BORDER_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
-
-  private static void ProcessMaterialFLOOR_BORDER_TOP(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_CENTER(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialFLOOR_BORDER_BOTTOM(int index, DungeonMaterial material, bool needsInit)
     => material.roomFloorBorderGrid.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialFLOOR_BORDER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialFLOOR_BORDER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialFLOOR_BORDER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialFLOOR_BORDER_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
     => material.roomFloorBorderGrid.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialFLOOR_BORDER_INNER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialFLOOR_BORDER_INNER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.roomFloorBorderGrid.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
     => material.roomFloorBorderGrid.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_INNER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_TOP(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialFLOOR_BORDER_INNER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_INNER_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_INNER_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_INNER_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_INNER_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_JOINT_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_JOINT_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_JOINT_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.bottomLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_JOINT_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_TEE_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_TEE_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_TEE_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_TEE_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_CAP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_CAP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.rightCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_CAP_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.topCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_CAP_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_RIGHT_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_RIGHT_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_LEFT_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_LEFT_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_TOP_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_TOP_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_BOTTOM_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_BOTTOM_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_DIAGONAL_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_DIAGONAL_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_JUNCTION(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_ALL_SIDES(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.allSidesIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_HORIZONTAL(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.horizontalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialFLOOR_BORDER_VERTICAL(int index, DungeonMaterial material, bool needsInit)
+    => material.roomFloorBorderGrid.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_CENTER(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialPIT_BORDER_BOTTOM(int index, DungeonMaterial material, bool needsInit)
     => material.pitBorderFlatGrid.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialPIT_BORDER_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
     => material.pitBorderFlatGrid.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_INNER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_INNER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_BORDER_INNER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.pitBorderFlatGrid.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialPIT_BORDER_INNER_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
     => material.pitBorderFlatGrid.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_INNER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_INNER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_TOP(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_BORDER_INNER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_INNER_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_INNER_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_INNER_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_INNER_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_JOINT_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_JOINT_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_JOINT_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.bottomLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_JOINT_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_TEE_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_TEE_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_TEE_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_TEE_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_CAP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_CAP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.rightCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_CAP_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.topCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_CAP_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_RIGHT_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_RIGHT_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_LEFT_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_LEFT_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_TOP_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_TOP_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_BOTTOM_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_BOTTOM_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_DIAGONAL_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_DIAGONAL_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_JUNCTION(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_ALL_SIDES(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.allSidesIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_HORIZONTAL(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.horizontalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_BORDER_VERTICAL(int index, DungeonMaterial material, bool needsInit)
+    => material.pitBorderFlatGrid.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_CENTER(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialPIT_OVERHANG_BOTTOM(int index, DungeonMaterial material, bool needsInit)
     => material.additionalPitBorderFlatGrid.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_OVERHANG_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_OVERHANG_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_OVERHANG_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialPIT_OVERHANG_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
     => material.additionalPitBorderFlatGrid.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_INNER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_OVERHANG_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_INNER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_OVERHANG_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
     => material.additionalPitBorderFlatGrid.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
-    => material.additionalPitBorderFlatGrid.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessMaterialPIT_OVERHANG_INNER_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_INNER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_INNER_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_INNER_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_INNER_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_INNER_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_JOINT_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_JOINT_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_JOINT_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.bottomLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_JOINT_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_TEE_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_TEE_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_TEE_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_TEE_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_CAP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_CAP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.rightCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_CAP_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.topCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_CAP_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_RIGHT_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_RIGHT_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_LEFT_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_LEFT_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_TOP_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_TOP_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_BOTTOM_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_BOTTOM_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_DIAGONAL_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_DIAGONAL_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_JUNCTION(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_ALL_SIDES(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.allSidesIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_HORIZONTAL(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.horizontalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialPIT_OVERHANG_VERTICAL(int index, DungeonMaterial material, bool needsInit)
+    => material.additionalPitBorderFlatGrid.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessFACE_WALL_TOP(int index, bool needsInit)
     => _ActiveFP._Facewall.grid.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
@@ -1231,41 +1759,131 @@ public partial class FloorPlanner
   private static void ProcessCARPET_CENTER(int index, bool needsInit)
     => _ActiveFP._Carpet.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessCARPET_RIGHT(int index, bool needsInit)
-    => _ActiveFP._Carpet.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessCARPET_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Carpet.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessCARPET_LEFT(int index, bool needsInit)
     => _ActiveFP._Carpet.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
+  private static void ProcessCARPET_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
   private static void ProcessCARPET_TOP(int index, bool needsInit)
     => _ActiveFP._Carpet.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
-
-  private static void ProcessCARPET_BOTTOM(int index, bool needsInit)
-    => _ActiveFP._Carpet.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
-
-  private static void ProcessCARPET_TOP_RIGHT(int index, bool needsInit)
-    => _ActiveFP._Carpet.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
-
-  private static void ProcessCARPET_TOP_LEFT(int index, bool needsInit)
-    => _ActiveFP._Carpet.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
-
-  private static void ProcessCARPET_BOTTOM_RIGHT(int index, bool needsInit)
-    => _ActiveFP._Carpet.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessCARPET_BOTTOM_LEFT(int index, bool needsInit)
     => _ActiveFP._Carpet.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessCARPET_INNER_TOP_RIGHT(int index, bool needsInit)
-    => _ActiveFP._Carpet.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessCARPET_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessCARPET_INNER_TOP_LEFT(int index, bool needsInit)
-    => _ActiveFP._Carpet.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessCARPET_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_INNER_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessCARPET_INNER_BOTTOM_RIGHT(int index, bool needsInit)
     => _ActiveFP._Carpet.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
-  private static void ProcessCARPET_INNER_BOTTOM_LEFT(int index, bool needsInit)
-    => _ActiveFP._Carpet.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+  private static void ProcessCARPET_INNER_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_INNER_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_INNER_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_INNER_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_INNER_TOP(int index, bool needsInit)
+    => _ActiveFP._Carpet.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_INNER_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Carpet.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_JOINT_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_JOINT_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.topRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_JOINT_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.bottomLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_JOINT_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_TEE_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_TEE_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_TEE_TOP(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_TEE_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_CAP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_CAP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.rightCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_CAP_TOP(int index, bool needsInit)
+    => _ActiveFP._Carpet.topCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_CAP_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Carpet.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_RIGHT_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_RIGHT_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_LEFT_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_LEFT_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_TOP_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_TOP_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_BOTTOM_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_BOTTOM_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Carpet.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_DIAGONAL_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_DIAGONAL_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Carpet.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_JUNCTION(int index, bool needsInit)
+    => _ActiveFP._Carpet.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_ALL_SIDES(int index, bool needsInit)
+    => _ActiveFP._Carpet.allSidesIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_HORIZONTAL(int index, bool needsInit)
+    => _ActiveFP._Carpet.horizontalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessCARPET_VERTICAL(int index, bool needsInit)
+    => _ActiveFP._Carpet.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_CENTER(int index, bool needsInit)
     => _ActiveFP._FloorPattern.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);

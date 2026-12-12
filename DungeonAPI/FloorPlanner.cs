@@ -10,16 +10,15 @@ using Dungeonator;
 using static TilesetIndexMetadata; // TilesetFlagType
 using static SimpleTilesetAnimationSequence; // TilesetSequencePlayStyle
 using static GlobalDungeonData; // ValidTilesets
+using static Dungeonator.TilemapDecoSettings; // DecoStyle
 
 /* TODO:
     for 1.0:
       - add MODDEDGEON custom tileset and appropriate handlers
       - add some kind of class and dictionary lookup for holding various extra bits of metadata for modded floors
-      - way to add AO tiles manually?
 
     for 1.1:
       - custom shaders / materials on tiles would be nice eventually, but for now they're all stuck with Brave/LitTk2dCustomFalloffCutout
-      - add support for channel grids (random, winding strips of path tiles more cohesive than floors but more dynamic than carpets)
       - some way to properly visualize missing tiles that doesn't require importing thousands of sprites (e.g., a proper placeholder tileset)
       - AOTileIndices and TilesetIndexMetaData should be documented better
 
@@ -30,6 +29,7 @@ using static GlobalDungeonData; // ValidTilesets
       - custom floor damage types
       - custom BonusEnemySpawns settings
       - add support for ceiling tiles used by Rat floor
+      - custom lava / ice tiles
 */
 
 /* NOTE: Useful notes so far:
@@ -39,6 +39,8 @@ using static GlobalDungeonData; // ValidTilesets
   - floorSquares are what determine the presence of 2x2 and 3x3 tiles on the floor, while neighbor tiles only apply to face walls
   - animated neighbor tiles only work if all neighbor tk2dSpriteDefinitions share the same Material
   - the OFFICEGEON tileset is constantly overriding the floor's music, so that probably needs to be patched by individual mod authors
+  - the difference, AFAICT, between patterns and decals is that patterns occupy floor space (i.e., count as an occupied cell), while decals do not
+    - decals also seem to be cut off by wall edges, while patterns are happy to run right up against walls
 */
 
 /// <summary>
@@ -239,18 +241,84 @@ public partial class FloorPlanner // public API
     return this;
   }
 
+  /// <summary>Set the decal style for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetDecalStyle(DecoStyle val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting decalLayerStyle == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.decalLayerStyle = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the decal size for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetDecalSize(int val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting decalSize == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.decalSize = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the decal spacing for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetDecalSpacing(int val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting decalSpacing == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.decalSpacing = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the pattern style for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetPatternStyle(DecoStyle val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting patternLayerStyle == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.patternLayerStyle = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the pattern size for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetPatternSize(int val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting patternSize == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.patternSize = val;
+    }
+    return this;
+  }
+
+  /// <summary>Set the pattern spacing for the currently active DungeonMaterials.</summary>
+  public FloorPlanner SetPatternSpacing(int val)
+  {
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      DebugLog($"Setting patternSpacing == {val} on material {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.patternSpacing = val;
+    }
+    return this;
+  }
+
   /// <summary>Creates a new set of big floor tiles (floorSquares) to be used with all currently-active DungeonMaterials (room visual subtypes).</summary>
   public FloorPlanner CreateNewBigFloor()
   {
-    this._currentFloorPattern = FloorPlannerHelpers.CreateEmptyTileIndexGrid();
-    this._floorPatterns.Add(this._currentFloorPattern);
+    this._currentBigFloor = FloorPlannerHelpers.CreateEmptyTileIndexGrid();
+    this._bigFloors.Add(this._currentBigFloor);
     DebugLog($"Creating new big floor", 2);
     foreach (DungeonMaterial dm in this._activeMaterials)
     {
       DebugLog($"Added new big floor to {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
       int oldLength = dm.floorSquares.Length;
       Array.Resize(ref dm.floorSquares, oldLength + 1);
-      dm.floorSquares[oldLength] = this._currentFloorPattern;
+      dm.floorSquares[oldLength] = this._currentBigFloor;
     }
     return this;
   }
@@ -303,6 +371,46 @@ public partial class FloorPlanner // public API
       Array.Resize(ref dm.channelGrids, oldLength + 1);
       dm.channelGrids[oldLength] = this._currentChannel;
       dm.supportsChannels = true;
+    }
+    return this;
+  }
+
+  /// <summary>Creates a new set of decal tiles to be used with all currently-active DungeonMaterials (room visual subtypes).</summary>
+  public FloorPlanner CreateNewDecal()
+  {
+    this._currentDecal = FloorPlannerHelpers.CreateEmptyTileIndexGrid();
+    this._decals.Add(this._currentDecal);
+    DebugLog($"Creating new decal", 2);
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      if (dm.usesDecalLayer)
+      {
+        DebugWarn($"Refusing to add a decal layer to DungeonMaterial {dm.name}, which already had one.");
+        continue;
+      }
+      DebugLog($"Added new decal to {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.decalIndexGrid = this._currentDecal;
+      dm.usesDecalLayer = true;
+    }
+    return this;
+  }
+
+  /// <summary>Creates a new set of pattern tiles to be used with all currently-active DungeonMaterials (room visual subtypes).</summary>
+  public FloorPlanner CreateNewPattern()
+  {
+    this._currentPattern = FloorPlannerHelpers.CreateEmptyTileIndexGrid();
+    this._patterns.Add(this._currentPattern);
+    DebugLog($"Creating new pattern", 2);
+    foreach (DungeonMaterial dm in this._activeMaterials)
+    {
+      if (dm.usesPatternLayer)
+      {
+        DebugWarn($"Refusing to add a pattern layer to DungeonMaterial {dm.name}, which already had one.");
+        continue;
+      }
+      DebugLog($"Added new pattern to {this._allMaterials.IndexOf(dm)} == {dm.name}", 2);
+      dm.patternIndexGrid = this._currentPattern;
+      dm.usesPatternLayer = true;
     }
     return this;
   }
@@ -629,4 +737,92 @@ public partial class FloorPlanner // public API
   public FloorPlanner AddChannelAllSides(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_ALL_SIDES, data);
   public FloorPlanner AddChannelHorizontal(string sprite, FPData data = null)               => AddTile(sprite, FPTile.CHANNEL_HORIZONTAL, data);
   public FloorPlanner AddChannelVertical(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.CHANNEL_VERTICAL, data);
+
+  public FloorPlanner AddDecalCenter(string sprite, FPData data = null)                     => AddTile(sprite, FPTile.DECAL_CENTER, data);
+  public FloorPlanner AddDecalBottom(string sprite, FPData data = null)                     => AddTile(sprite, FPTile.DECAL_BOTTOM, data);
+  public FloorPlanner AddDecalLeft(string sprite, FPData data = null)                       => AddTile(sprite, FPTile.DECAL_LEFT, data);
+  public FloorPlanner AddDecalRight(string sprite, FPData data = null)                      => AddTile(sprite, FPTile.DECAL_RIGHT, data);
+  public FloorPlanner AddDecalTop(string sprite, FPData data = null)                        => AddTile(sprite, FPTile.DECAL_TOP, data);
+  public FloorPlanner AddDecalBottomLeft(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.DECAL_BOTTOM_LEFT, data);
+  public FloorPlanner AddDecalBottomRight(string sprite, FPData data = null)                => AddTile(sprite, FPTile.DECAL_BOTTOM_RIGHT, data);
+  public FloorPlanner AddDecalTopLeft(string sprite, FPData data = null)                    => AddTile(sprite, FPTile.DECAL_TOP_LEFT, data);
+  public FloorPlanner AddDecalTopRight(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.DECAL_TOP_RIGHT, data);
+  public FloorPlanner AddDecalInnerBottomLeft(string sprite, FPData data = null)            => AddTile(sprite, FPTile.DECAL_INNER_BOTTOM_LEFT, data);
+  public FloorPlanner AddDecalInnerBottomRight(string sprite, FPData data = null)           => AddTile(sprite, FPTile.DECAL_INNER_BOTTOM_RIGHT, data);
+  public FloorPlanner AddDecalInnerTopLeft(string sprite, FPData data = null)               => AddTile(sprite, FPTile.DECAL_INNER_TOP_LEFT, data);
+  public FloorPlanner AddDecalInnerTopRight(string sprite, FPData data = null)              => AddTile(sprite, FPTile.DECAL_INNER_TOP_RIGHT, data);
+  public FloorPlanner AddDecalInnerLeft(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.DECAL_INNER_LEFT, data);
+  public FloorPlanner AddDecalInnerRight(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.DECAL_INNER_RIGHT, data);
+  public FloorPlanner AddDecalInnerTop(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.DECAL_INNER_TOP, data);
+  public FloorPlanner AddDecalInnerBottom(string sprite, FPData data = null)                => AddTile(sprite, FPTile.DECAL_INNER_BOTTOM, data);
+  public FloorPlanner AddDecalJointTopLeft(string sprite, FPData data = null)               => AddTile(sprite, FPTile.DECAL_JOINT_TOP_LEFT, data);
+  public FloorPlanner AddDecalJointTopRight(string sprite, FPData data = null)              => AddTile(sprite, FPTile.DECAL_JOINT_TOP_RIGHT, data);
+  public FloorPlanner AddDecalJointBottomLeft(string sprite, FPData data = null)            => AddTile(sprite, FPTile.DECAL_JOINT_BOTTOM_LEFT, data);
+  public FloorPlanner AddDecalJointBottomRight(string sprite, FPData data = null)           => AddTile(sprite, FPTile.DECAL_JOINT_BOTTOM_RIGHT, data);
+  public FloorPlanner AddDecalTeeLeft(string sprite, FPData data = null)                    => AddTile(sprite, FPTile.DECAL_TEE_LEFT, data);
+  public FloorPlanner AddDecalTeeRight(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.DECAL_TEE_RIGHT, data);
+  public FloorPlanner AddDecalTeeTop(string sprite, FPData data = null)                     => AddTile(sprite, FPTile.DECAL_TEE_TOP, data);
+  public FloorPlanner AddDecalTeeBottom(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.DECAL_TEE_BOTTOM, data);
+  public FloorPlanner AddDecalCapLeft(string sprite, FPData data = null)                    => AddTile(sprite, FPTile.DECAL_CAP_LEFT, data);
+  public FloorPlanner AddDecalCapRight(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.DECAL_CAP_RIGHT, data);
+  public FloorPlanner AddDecalCapTop(string sprite, FPData data = null)                     => AddTile(sprite, FPTile.DECAL_CAP_TOP, data);
+  public FloorPlanner AddDecalCapBottom(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.DECAL_CAP_BOTTOM, data);
+  public FloorPlanner AddDecalRightAndTopLeft(string sprite, FPData data = null)            => AddTile(sprite, FPTile.DECAL_RIGHT_AND_TOP_LEFT, data);
+  public FloorPlanner AddDecalRightAndBottomLeft(string sprite, FPData data = null)         => AddTile(sprite, FPTile.DECAL_RIGHT_AND_BOTTOM_LEFT, data);
+  public FloorPlanner AddDecalLeftAndTopRight(string sprite, FPData data = null)            => AddTile(sprite, FPTile.DECAL_LEFT_AND_TOP_RIGHT, data);
+  public FloorPlanner AddDecalLeftAndBottomRight(string sprite, FPData data = null)         => AddTile(sprite, FPTile.DECAL_LEFT_AND_BOTTOM_RIGHT, data);
+  public FloorPlanner AddDecalTopAndBottomLeft(string sprite, FPData data = null)           => AddTile(sprite, FPTile.DECAL_TOP_AND_BOTTOM_LEFT, data);
+  public FloorPlanner AddDecalTopAndBottomRight(string sprite, FPData data = null)          => AddTile(sprite, FPTile.DECAL_TOP_AND_BOTTOM_RIGHT, data);
+  public FloorPlanner AddDecalBottomAndTopLeft(string sprite, FPData data = null)           => AddTile(sprite, FPTile.DECAL_BOTTOM_AND_TOP_LEFT, data);
+  public FloorPlanner AddDecalBottomAndTopRight(string sprite, FPData data = null)          => AddTile(sprite, FPTile.DECAL_BOTTOM_AND_TOP_RIGHT, data);
+  public FloorPlanner AddDecalDiagonalTopLeft(string sprite, FPData data = null)            => AddTile(sprite, FPTile.DECAL_DIAGONAL_TOP_LEFT, data);
+  public FloorPlanner AddDecalDiagonalBottomLeft(string sprite, FPData data = null)         => AddTile(sprite, FPTile.DECAL_DIAGONAL_BOTTOM_LEFT, data);
+  public FloorPlanner AddDecalJunction(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.DECAL_JUNCTION, data);
+  public FloorPlanner AddDecalAllSides(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.DECAL_ALL_SIDES, data);
+  public FloorPlanner AddDecalHorizontal(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.DECAL_HORIZONTAL, data);
+  public FloorPlanner AddDecalVertical(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.DECAL_VERTICAL, data);
+
+  public FloorPlanner AddPatternCenter(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.PATTERN_CENTER, data);
+  public FloorPlanner AddPatternBottom(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.PATTERN_BOTTOM, data);
+  public FloorPlanner AddPatternLeft(string sprite, FPData data = null)                     => AddTile(sprite, FPTile.PATTERN_LEFT, data);
+  public FloorPlanner AddPatternRight(string sprite, FPData data = null)                    => AddTile(sprite, FPTile.PATTERN_RIGHT, data);
+  public FloorPlanner AddPatternTop(string sprite, FPData data = null)                      => AddTile(sprite, FPTile.PATTERN_TOP, data);
+  public FloorPlanner AddPatternBottomLeft(string sprite, FPData data = null)               => AddTile(sprite, FPTile.PATTERN_BOTTOM_LEFT, data);
+  public FloorPlanner AddPatternBottomRight(string sprite, FPData data = null)              => AddTile(sprite, FPTile.PATTERN_BOTTOM_RIGHT, data);
+  public FloorPlanner AddPatternTopLeft(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.PATTERN_TOP_LEFT, data);
+  public FloorPlanner AddPatternTopRight(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.PATTERN_TOP_RIGHT, data);
+  public FloorPlanner AddPatternInnerBottomLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.PATTERN_INNER_BOTTOM_LEFT, data);
+  public FloorPlanner AddPatternInnerBottomRight(string sprite, FPData data = null)         => AddTile(sprite, FPTile.PATTERN_INNER_BOTTOM_RIGHT, data);
+  public FloorPlanner AddPatternInnerTopLeft(string sprite, FPData data = null)             => AddTile(sprite, FPTile.PATTERN_INNER_TOP_LEFT, data);
+  public FloorPlanner AddPatternInnerTopRight(string sprite, FPData data = null)            => AddTile(sprite, FPTile.PATTERN_INNER_TOP_RIGHT, data);
+  public FloorPlanner AddPatternInnerLeft(string sprite, FPData data = null)                => AddTile(sprite, FPTile.PATTERN_INNER_LEFT, data);
+  public FloorPlanner AddPatternInnerRight(string sprite, FPData data = null)               => AddTile(sprite, FPTile.PATTERN_INNER_RIGHT, data);
+  public FloorPlanner AddPatternInnerTop(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.PATTERN_INNER_TOP, data);
+  public FloorPlanner AddPatternInnerBottom(string sprite, FPData data = null)              => AddTile(sprite, FPTile.PATTERN_INNER_BOTTOM, data);
+  public FloorPlanner AddPatternJointTopLeft(string sprite, FPData data = null)             => AddTile(sprite, FPTile.PATTERN_JOINT_TOP_LEFT, data);
+  public FloorPlanner AddPatternJointTopRight(string sprite, FPData data = null)            => AddTile(sprite, FPTile.PATTERN_JOINT_TOP_RIGHT, data);
+  public FloorPlanner AddPatternJointBottomLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.PATTERN_JOINT_BOTTOM_LEFT, data);
+  public FloorPlanner AddPatternJointBottomRight(string sprite, FPData data = null)         => AddTile(sprite, FPTile.PATTERN_JOINT_BOTTOM_RIGHT, data);
+  public FloorPlanner AddPatternTeeLeft(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.PATTERN_TEE_LEFT, data);
+  public FloorPlanner AddPatternTeeRight(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.PATTERN_TEE_RIGHT, data);
+  public FloorPlanner AddPatternTeeTop(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.PATTERN_TEE_TOP, data);
+  public FloorPlanner AddPatternTeeBottom(string sprite, FPData data = null)                => AddTile(sprite, FPTile.PATTERN_TEE_BOTTOM, data);
+  public FloorPlanner AddPatternCapLeft(string sprite, FPData data = null)                  => AddTile(sprite, FPTile.PATTERN_CAP_LEFT, data);
+  public FloorPlanner AddPatternCapRight(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.PATTERN_CAP_RIGHT, data);
+  public FloorPlanner AddPatternCapTop(string sprite, FPData data = null)                   => AddTile(sprite, FPTile.PATTERN_CAP_TOP, data);
+  public FloorPlanner AddPatternCapBottom(string sprite, FPData data = null)                => AddTile(sprite, FPTile.PATTERN_CAP_BOTTOM, data);
+  public FloorPlanner AddPatternRightAndTopLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.PATTERN_RIGHT_AND_TOP_LEFT, data);
+  public FloorPlanner AddPatternRightAndBottomLeft(string sprite, FPData data = null)       => AddTile(sprite, FPTile.PATTERN_RIGHT_AND_BOTTOM_LEFT, data);
+  public FloorPlanner AddPatternLeftAndTopRight(string sprite, FPData data = null)          => AddTile(sprite, FPTile.PATTERN_LEFT_AND_TOP_RIGHT, data);
+  public FloorPlanner AddPatternLeftAndBottomRight(string sprite, FPData data = null)       => AddTile(sprite, FPTile.PATTERN_LEFT_AND_BOTTOM_RIGHT, data);
+  public FloorPlanner AddPatternTopAndBottomLeft(string sprite, FPData data = null)         => AddTile(sprite, FPTile.PATTERN_TOP_AND_BOTTOM_LEFT, data);
+  public FloorPlanner AddPatternTopAndBottomRight(string sprite, FPData data = null)        => AddTile(sprite, FPTile.PATTERN_TOP_AND_BOTTOM_RIGHT, data);
+  public FloorPlanner AddPatternBottomAndTopLeft(string sprite, FPData data = null)         => AddTile(sprite, FPTile.PATTERN_BOTTOM_AND_TOP_LEFT, data);
+  public FloorPlanner AddPatternBottomAndTopRight(string sprite, FPData data = null)        => AddTile(sprite, FPTile.PATTERN_BOTTOM_AND_TOP_RIGHT, data);
+  public FloorPlanner AddPatternDiagonalTopLeft(string sprite, FPData data = null)          => AddTile(sprite, FPTile.PATTERN_DIAGONAL_TOP_LEFT, data);
+  public FloorPlanner AddPatternDiagonalBottomLeft(string sprite, FPData data = null)       => AddTile(sprite, FPTile.PATTERN_DIAGONAL_BOTTOM_LEFT, data);
+  public FloorPlanner AddPatternJunction(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.PATTERN_JUNCTION, data);
+  public FloorPlanner AddPatternAllSides(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.PATTERN_ALL_SIDES, data);
+  public FloorPlanner AddPatternHorizontal(string sprite, FPData data = null)               => AddTile(sprite, FPTile.PATTERN_HORIZONTAL, data);
+  public FloorPlanner AddPatternVertical(string sprite, FPData data = null)                 => AddTile(sprite, FPTile.PATTERN_VERTICAL, data);
 }

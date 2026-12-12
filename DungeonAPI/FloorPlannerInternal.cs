@@ -313,6 +313,94 @@ public partial class FloorPlanner
     CHANNEL_HORIZONTAL,
     CHANNEL_VERTICAL,
 
+    DECAL_CENTER,
+    DECAL_BOTTOM,
+    DECAL_LEFT,
+    DECAL_RIGHT,
+    DECAL_TOP,
+    DECAL_BOTTOM_LEFT,
+    DECAL_BOTTOM_RIGHT,
+    DECAL_TOP_LEFT,
+    DECAL_TOP_RIGHT,
+    DECAL_INNER_BOTTOM_LEFT,
+    DECAL_INNER_BOTTOM_RIGHT,
+    DECAL_INNER_TOP_LEFT,
+    DECAL_INNER_TOP_RIGHT,
+    DECAL_INNER_LEFT,
+    DECAL_INNER_RIGHT,
+    DECAL_INNER_TOP,
+    DECAL_INNER_BOTTOM,
+    DECAL_JOINT_TOP_LEFT,
+    DECAL_JOINT_TOP_RIGHT,
+    DECAL_JOINT_BOTTOM_LEFT,
+    DECAL_JOINT_BOTTOM_RIGHT,
+    DECAL_TEE_LEFT,
+    DECAL_TEE_RIGHT,
+    DECAL_TEE_TOP,
+    DECAL_TEE_BOTTOM,
+    DECAL_CAP_LEFT,
+    DECAL_CAP_RIGHT,
+    DECAL_CAP_TOP,
+    DECAL_CAP_BOTTOM,
+    DECAL_RIGHT_AND_TOP_LEFT,
+    DECAL_RIGHT_AND_BOTTOM_LEFT,
+    DECAL_LEFT_AND_TOP_RIGHT,
+    DECAL_LEFT_AND_BOTTOM_RIGHT,
+    DECAL_TOP_AND_BOTTOM_LEFT,
+    DECAL_TOP_AND_BOTTOM_RIGHT,
+    DECAL_BOTTOM_AND_TOP_LEFT,
+    DECAL_BOTTOM_AND_TOP_RIGHT,
+    DECAL_DIAGONAL_BOTTOM_LEFT,
+    DECAL_DIAGONAL_TOP_LEFT,
+    DECAL_JUNCTION,
+    DECAL_ALL_SIDES,
+    DECAL_HORIZONTAL,
+    DECAL_VERTICAL,
+
+    PATTERN_CENTER,
+    PATTERN_BOTTOM,
+    PATTERN_LEFT,
+    PATTERN_RIGHT,
+    PATTERN_TOP,
+    PATTERN_BOTTOM_LEFT,
+    PATTERN_BOTTOM_RIGHT,
+    PATTERN_TOP_LEFT,
+    PATTERN_TOP_RIGHT,
+    PATTERN_INNER_BOTTOM_LEFT,
+    PATTERN_INNER_BOTTOM_RIGHT,
+    PATTERN_INNER_TOP_LEFT,
+    PATTERN_INNER_TOP_RIGHT,
+    PATTERN_INNER_LEFT,
+    PATTERN_INNER_RIGHT,
+    PATTERN_INNER_TOP,
+    PATTERN_INNER_BOTTOM,
+    PATTERN_JOINT_TOP_LEFT,
+    PATTERN_JOINT_TOP_RIGHT,
+    PATTERN_JOINT_BOTTOM_LEFT,
+    PATTERN_JOINT_BOTTOM_RIGHT,
+    PATTERN_TEE_LEFT,
+    PATTERN_TEE_RIGHT,
+    PATTERN_TEE_TOP,
+    PATTERN_TEE_BOTTOM,
+    PATTERN_CAP_LEFT,
+    PATTERN_CAP_RIGHT,
+    PATTERN_CAP_TOP,
+    PATTERN_CAP_BOTTOM,
+    PATTERN_RIGHT_AND_TOP_LEFT,
+    PATTERN_RIGHT_AND_BOTTOM_LEFT,
+    PATTERN_LEFT_AND_TOP_RIGHT,
+    PATTERN_LEFT_AND_BOTTOM_RIGHT,
+    PATTERN_TOP_AND_BOTTOM_LEFT,
+    PATTERN_TOP_AND_BOTTOM_RIGHT,
+    PATTERN_BOTTOM_AND_TOP_LEFT,
+    PATTERN_BOTTOM_AND_TOP_RIGHT,
+    PATTERN_DIAGONAL_BOTTOM_LEFT,
+    PATTERN_DIAGONAL_TOP_LEFT,
+    PATTERN_JUNCTION,
+    PATTERN_ALL_SIDES,
+    PATTERN_HORIZONTAL,
+    PATTERN_VERTICAL,
+
     // multi-tile types
     PIT_WALL_HIGH_ALL,
     // special value indicating we have a raw callback function to select a specific grid from the DungeonMaterial
@@ -385,7 +473,7 @@ public partial class FloorPlanner
   internal bool _assembled = false;
 
   /// <summary>Accessor for _currentFloorPattern that raises an exception if it's invalid.</summary>
-  private TileIndexGrid _FloorPattern => (_currentFloorPattern != null) ? _currentFloorPattern :
+  private TileIndexGrid _BigFloor => (_currentBigFloor != null) ? _currentBigFloor :
     throw new FieldAccessException("attempted to add a big floor tile without an active big floor");
   /// <summary>Accessor for _currentCarpet that raises an exception if it's invalid.</summary>
   private TileIndexGrid _Carpet => (_currentCarpet != null) ? _currentCarpet :
@@ -396,6 +484,12 @@ public partial class FloorPlanner
   /// <summary>Accessor for _currentChannel that raises an exception if it's invalid.</summary>
   private TileIndexGrid _Channel => (_currentChannel != null) ? _currentChannel :
     throw new FieldAccessException("attempted to add a channel tile without an active channel");
+  /// <summary>Accessor for _currentDecal that raises an exception if it's invalid.</summary>
+  private TileIndexGrid _Decal => (_currentDecal != null) ? _currentDecal :
+    throw new FieldAccessException("attempted to add a decal tile without an active decal");
+  /// <summary>Accessor for _currentPattern that raises an exception if it's invalid.</summary>
+  private TileIndexGrid _Pattern => (_currentPattern != null) ? _currentPattern :
+    throw new FieldAccessException("attempted to add a pattern tile without an active pattern");
 
   private TilesetFlagType _processedFlags = 0;
   private bool[] _processedSpecialFlags = new bool[(int)FPTile.LAST];
@@ -406,14 +500,18 @@ public partial class FloorPlanner
   private List<tk2dSpriteDefinition> _pendingDefs = new();
   private List<DungeonMaterial> _activeMaterials = new();
   private List<Material> _aoMaterials = null;
-  private List<TileIndexGrid> _floorPatterns = new();
-  private TileIndexGrid _currentFloorPattern = null;
+  private List<TileIndexGrid> _bigFloors = new();
+  private TileIndexGrid _currentBigFloor = null;
   private List<TileIndexGrid> _carpets = new();
   private TileIndexGrid _currentCarpet = null;
   private List<FacewallIndexGridDefinition> _facewalls = new();
   private FacewallIndexGridDefinition _currentFacewall = null;
   private List<TileIndexGrid> _channels = new();
   private TileIndexGrid _currentChannel = null;
+  private List<TileIndexGrid> _decals = new();
+  private TileIndexGrid _currentDecal = null;
+  private List<TileIndexGrid> _patterns = new();
+  private TileIndexGrid _currentPattern = null;
   private bool _unifyMaterials = true;
   private int _debugLevel = 0;
 
@@ -543,8 +641,8 @@ public partial class FloorPlanner
     this._tileset.InitMaterialIds();
 
     // validate floor patterns and carpet grids
-    DebugLog($"Validating {this._floorPatterns.Count} floor patterns and {this._carpets.Count} carpets", 2);
-    foreach (TileIndexGrid floorPattern in this._floorPatterns)
+    DebugLog($"Validating {this._bigFloors.Count} floor patterns and {this._carpets.Count} carpets", 2);
+    foreach (TileIndexGrid floorPattern in this._bigFloors)
       floorPattern.EnsureValid(); // everything needs at least one index, so add -1 to everything that doesn't have it
     foreach (TileIndexGrid carpet in this._carpets)
       carpet.EnsureValid(); // everything needs at least one index, so add -1 to everything that doesn't have it
@@ -1306,6 +1404,94 @@ public partial class FloorPlanner
     tps[(int)FPTile.CHANNEL_HORIZONTAL]              = new(processor: ProcessCHANNEL_HORIZONTAL);
     tps[(int)FPTile.CHANNEL_VERTICAL]                = new(processor: ProcessCHANNEL_VERTICAL);
 
+    tps[(int)FPTile.DECAL_CENTER]                  = new(processor: ProcessDECAL_CENTER);
+    tps[(int)FPTile.DECAL_BOTTOM]                  = new(processor: ProcessDECAL_BOTTOM);
+    tps[(int)FPTile.DECAL_LEFT]                    = new(processor: ProcessDECAL_LEFT);
+    tps[(int)FPTile.DECAL_RIGHT]                   = new(processor: ProcessDECAL_RIGHT);
+    tps[(int)FPTile.DECAL_TOP]                     = new(processor: ProcessDECAL_TOP);
+    tps[(int)FPTile.DECAL_BOTTOM_LEFT]             = new(processor: ProcessDECAL_BOTTOM_LEFT);
+    tps[(int)FPTile.DECAL_BOTTOM_RIGHT]            = new(processor: ProcessDECAL_BOTTOM_RIGHT);
+    tps[(int)FPTile.DECAL_TOP_LEFT]                = new(processor: ProcessDECAL_TOP_LEFT);
+    tps[(int)FPTile.DECAL_TOP_RIGHT]               = new(processor: ProcessDECAL_TOP_RIGHT);
+    tps[(int)FPTile.DECAL_INNER_BOTTOM_LEFT]       = new(processor: ProcessDECAL_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.DECAL_INNER_BOTTOM_RIGHT]      = new(processor: ProcessDECAL_INNER_BOTTOM_RIGHT);
+    tps[(int)FPTile.DECAL_INNER_TOP_LEFT]          = new(processor: ProcessDECAL_INNER_TOP_LEFT);
+    tps[(int)FPTile.DECAL_INNER_TOP_RIGHT]         = new(processor: ProcessDECAL_INNER_TOP_RIGHT);
+    tps[(int)FPTile.DECAL_INNER_LEFT]              = new(processor: ProcessDECAL_INNER_LEFT);
+    tps[(int)FPTile.DECAL_INNER_RIGHT]             = new(processor: ProcessDECAL_INNER_RIGHT);
+    tps[(int)FPTile.DECAL_INNER_TOP]               = new(processor: ProcessDECAL_INNER_TOP);
+    tps[(int)FPTile.DECAL_INNER_BOTTOM]            = new(processor: ProcessDECAL_INNER_BOTTOM);
+    tps[(int)FPTile.DECAL_JOINT_TOP_LEFT]          = new(processor: ProcessDECAL_JOINT_TOP_LEFT);
+    tps[(int)FPTile.DECAL_JOINT_TOP_RIGHT]         = new(processor: ProcessDECAL_JOINT_TOP_RIGHT);
+    tps[(int)FPTile.DECAL_JOINT_BOTTOM_LEFT]       = new(processor: ProcessDECAL_JOINT_BOTTOM_LEFT);
+    tps[(int)FPTile.DECAL_JOINT_BOTTOM_RIGHT]      = new(processor: ProcessDECAL_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.DECAL_TEE_LEFT]                = new(processor: ProcessDECAL_TEE_LEFT);
+    tps[(int)FPTile.DECAL_TEE_RIGHT]               = new(processor: ProcessDECAL_TEE_RIGHT);
+    tps[(int)FPTile.DECAL_TEE_TOP]                 = new(processor: ProcessDECAL_TEE_TOP);
+    tps[(int)FPTile.DECAL_TEE_BOTTOM]              = new(processor: ProcessDECAL_TEE_BOTTOM);
+    tps[(int)FPTile.DECAL_CAP_LEFT]                = new(processor: ProcessDECAL_CAP_LEFT);
+    tps[(int)FPTile.DECAL_CAP_RIGHT]               = new(processor: ProcessDECAL_CAP_RIGHT);
+    tps[(int)FPTile.DECAL_CAP_TOP]                 = new(processor: ProcessDECAL_CAP_TOP);
+    tps[(int)FPTile.DECAL_CAP_BOTTOM]              = new(processor: ProcessDECAL_CAP_BOTTOM);
+    tps[(int)FPTile.DECAL_RIGHT_AND_TOP_LEFT]      = new(processor: ProcessDECAL_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.DECAL_RIGHT_AND_BOTTOM_LEFT]   = new(processor: ProcessDECAL_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.DECAL_LEFT_AND_TOP_RIGHT]      = new(processor: ProcessDECAL_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.DECAL_LEFT_AND_BOTTOM_RIGHT]   = new(processor: ProcessDECAL_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.DECAL_TOP_AND_BOTTOM_LEFT]     = new(processor: ProcessDECAL_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.DECAL_TOP_AND_BOTTOM_RIGHT]    = new(processor: ProcessDECAL_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.DECAL_BOTTOM_AND_TOP_LEFT]     = new(processor: ProcessDECAL_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.DECAL_BOTTOM_AND_TOP_RIGHT]    = new(processor: ProcessDECAL_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.DECAL_DIAGONAL_TOP_LEFT]       = new(processor: ProcessDECAL_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.DECAL_DIAGONAL_BOTTOM_LEFT]    = new(processor: ProcessDECAL_DIAGONAL_BOTTOM_LEFT);
+    tps[(int)FPTile.DECAL_JUNCTION]                = new(processor: ProcessDECAL_JUNCTION);
+    tps[(int)FPTile.DECAL_ALL_SIDES]               = new(processor: ProcessDECAL_ALL_SIDES);
+    tps[(int)FPTile.DECAL_HORIZONTAL]              = new(processor: ProcessDECAL_HORIZONTAL);
+    tps[(int)FPTile.DECAL_VERTICAL]                = new(processor: ProcessDECAL_VERTICAL);
+
+    tps[(int)FPTile.PATTERN_CENTER]                  = new(processor: ProcessPATTERN_CENTER);
+    tps[(int)FPTile.PATTERN_BOTTOM]                  = new(processor: ProcessPATTERN_BOTTOM);
+    tps[(int)FPTile.PATTERN_LEFT]                    = new(processor: ProcessPATTERN_LEFT);
+    tps[(int)FPTile.PATTERN_RIGHT]                   = new(processor: ProcessPATTERN_RIGHT);
+    tps[(int)FPTile.PATTERN_TOP]                     = new(processor: ProcessPATTERN_TOP);
+    tps[(int)FPTile.PATTERN_BOTTOM_LEFT]             = new(processor: ProcessPATTERN_BOTTOM_LEFT);
+    tps[(int)FPTile.PATTERN_BOTTOM_RIGHT]            = new(processor: ProcessPATTERN_BOTTOM_RIGHT);
+    tps[(int)FPTile.PATTERN_TOP_LEFT]                = new(processor: ProcessPATTERN_TOP_LEFT);
+    tps[(int)FPTile.PATTERN_TOP_RIGHT]               = new(processor: ProcessPATTERN_TOP_RIGHT);
+    tps[(int)FPTile.PATTERN_INNER_BOTTOM_LEFT]       = new(processor: ProcessPATTERN_INNER_BOTTOM_LEFT);
+    tps[(int)FPTile.PATTERN_INNER_BOTTOM_RIGHT]      = new(processor: ProcessPATTERN_INNER_BOTTOM_RIGHT);
+    tps[(int)FPTile.PATTERN_INNER_TOP_LEFT]          = new(processor: ProcessPATTERN_INNER_TOP_LEFT);
+    tps[(int)FPTile.PATTERN_INNER_TOP_RIGHT]         = new(processor: ProcessPATTERN_INNER_TOP_RIGHT);
+    tps[(int)FPTile.PATTERN_INNER_LEFT]              = new(processor: ProcessPATTERN_INNER_LEFT);
+    tps[(int)FPTile.PATTERN_INNER_RIGHT]             = new(processor: ProcessPATTERN_INNER_RIGHT);
+    tps[(int)FPTile.PATTERN_INNER_TOP]               = new(processor: ProcessPATTERN_INNER_TOP);
+    tps[(int)FPTile.PATTERN_INNER_BOTTOM]            = new(processor: ProcessPATTERN_INNER_BOTTOM);
+    tps[(int)FPTile.PATTERN_JOINT_TOP_LEFT]          = new(processor: ProcessPATTERN_JOINT_TOP_LEFT);
+    tps[(int)FPTile.PATTERN_JOINT_TOP_RIGHT]         = new(processor: ProcessPATTERN_JOINT_TOP_RIGHT);
+    tps[(int)FPTile.PATTERN_JOINT_BOTTOM_LEFT]       = new(processor: ProcessPATTERN_JOINT_BOTTOM_LEFT);
+    tps[(int)FPTile.PATTERN_JOINT_BOTTOM_RIGHT]      = new(processor: ProcessPATTERN_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.PATTERN_TEE_LEFT]                = new(processor: ProcessPATTERN_TEE_LEFT);
+    tps[(int)FPTile.PATTERN_TEE_RIGHT]               = new(processor: ProcessPATTERN_TEE_RIGHT);
+    tps[(int)FPTile.PATTERN_TEE_TOP]                 = new(processor: ProcessPATTERN_TEE_TOP);
+    tps[(int)FPTile.PATTERN_TEE_BOTTOM]              = new(processor: ProcessPATTERN_TEE_BOTTOM);
+    tps[(int)FPTile.PATTERN_CAP_LEFT]                = new(processor: ProcessPATTERN_CAP_LEFT);
+    tps[(int)FPTile.PATTERN_CAP_RIGHT]               = new(processor: ProcessPATTERN_CAP_RIGHT);
+    tps[(int)FPTile.PATTERN_CAP_TOP]                 = new(processor: ProcessPATTERN_CAP_TOP);
+    tps[(int)FPTile.PATTERN_CAP_BOTTOM]              = new(processor: ProcessPATTERN_CAP_BOTTOM);
+    tps[(int)FPTile.PATTERN_RIGHT_AND_TOP_LEFT]      = new(processor: ProcessPATTERN_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.PATTERN_RIGHT_AND_BOTTOM_LEFT]   = new(processor: ProcessPATTERN_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.PATTERN_LEFT_AND_TOP_RIGHT]      = new(processor: ProcessPATTERN_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.PATTERN_LEFT_AND_BOTTOM_RIGHT]   = new(processor: ProcessPATTERN_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.PATTERN_TOP_AND_BOTTOM_LEFT]     = new(processor: ProcessPATTERN_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.PATTERN_TOP_AND_BOTTOM_RIGHT]    = new(processor: ProcessPATTERN_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.PATTERN_BOTTOM_AND_TOP_LEFT]     = new(processor: ProcessPATTERN_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.PATTERN_BOTTOM_AND_TOP_RIGHT]    = new(processor: ProcessPATTERN_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.PATTERN_DIAGONAL_TOP_LEFT]       = new(processor: ProcessPATTERN_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.PATTERN_DIAGONAL_BOTTOM_LEFT]    = new(processor: ProcessPATTERN_DIAGONAL_BOTTOM_LEFT);
+    tps[(int)FPTile.PATTERN_JUNCTION]                = new(processor: ProcessPATTERN_JUNCTION);
+    tps[(int)FPTile.PATTERN_ALL_SIDES]               = new(processor: ProcessPATTERN_ALL_SIDES);
+    tps[(int)FPTile.PATTERN_HORIZONTAL]              = new(processor: ProcessPATTERN_HORIZONTAL);
+    tps[(int)FPTile.PATTERN_VERTICAL]                = new(processor: ProcessPATTERN_VERTICAL);
+
     // multi-tile processors
     tps[(int)FPTile.PIT_WALL_HIGH_ALL]               = new(materialProcessor: ProcessMaterialPIT_WALL_HIGH_ALL);
 
@@ -1979,31 +2165,31 @@ public partial class FloorPlanner
     => _ActiveFP._Carpet.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_CENTER(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_RIGHT(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_LEFT(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_TOP(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_BOTTOM(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_TOP_RIGHT(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_TOP_LEFT(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_BOTTOM_RIGHT(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessBIG_FLOOR_BOTTOM_LEFT(int index, bool needsInit)
-    => _ActiveFP._FloorPattern.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+    => _ActiveFP._BigFloor.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessCHANNEL_CENTER(int index, bool needsInit)
     => _ActiveFP._Channel.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
@@ -2133,6 +2319,264 @@ public partial class FloorPlanner
 
   private static void ProcessCHANNEL_VERTICAL(int index, bool needsInit)
     => _ActiveFP._Channel.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_CENTER(int index, bool needsInit)
+    => _ActiveFP._Decal.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TOP(int index, bool needsInit)
+    => _ActiveFP._Decal.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_TOP(int index, bool needsInit)
+    => _ActiveFP._Decal.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_INNER_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Decal.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_JOINT_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_JOINT_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.topRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_JOINT_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_JOINT_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TEE_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TEE_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TEE_TOP(int index, bool needsInit)
+    => _ActiveFP._Decal.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TEE_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Decal.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_CAP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_CAP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.rightCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_CAP_TOP(int index, bool needsInit)
+    => _ActiveFP._Decal.topCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_CAP_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Decal.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_RIGHT_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_RIGHT_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_LEFT_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_LEFT_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TOP_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_TOP_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_BOTTOM_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_BOTTOM_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Decal.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_DIAGONAL_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_DIAGONAL_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Decal.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_JUNCTION(int index, bool needsInit)
+    => _ActiveFP._Decal.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_ALL_SIDES(int index, bool needsInit)
+    => _ActiveFP._Decal.allSidesIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_HORIZONTAL(int index, bool needsInit)
+    => _ActiveFP._Decal.horizontalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessDECAL_VERTICAL(int index, bool needsInit)
+    => _ActiveFP._Decal.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_CENTER(int index, bool needsInit)
+    => _ActiveFP._Pattern.centerIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.leftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.rightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TOP(int index, bool needsInit)
+    => _ActiveFP._Pattern.topIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.topLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.topRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.topLeftNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_TOP(int index, bool needsInit)
+    => _ActiveFP._Pattern.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_INNER_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Pattern.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_JOINT_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_JOINT_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.topRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_JOINT_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_JOINT_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TEE_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TEE_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TEE_TOP(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TEE_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_CAP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_CAP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.rightCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_CAP_TOP(int index, bool needsInit)
+    => _ActiveFP._Pattern.topCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_CAP_BOTTOM(int index, bool needsInit)
+    => _ActiveFP._Pattern.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_RIGHT_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_RIGHT_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_LEFT_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_LEFT_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TOP_AND_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_TOP_AND_BOTTOM_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_BOTTOM_AND_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_BOTTOM_AND_TOP_RIGHT(int index, bool needsInit)
+    => _ActiveFP._Pattern.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_DIAGONAL_BOTTOM_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_DIAGONAL_TOP_LEFT(int index, bool needsInit)
+    => _ActiveFP._Pattern.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_JUNCTION(int index, bool needsInit)
+    => _ActiveFP._Pattern.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_ALL_SIDES(int index, bool needsInit)
+    => _ActiveFP._Pattern.allSidesIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_HORIZONTAL(int index, bool needsInit)
+    => _ActiveFP._Pattern.horizontalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessPATTERN_VERTICAL(int index, bool needsInit)
+    => _ActiveFP._Pattern.verticalIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   // handlers for Add___All() functions that operate on multiple tiles at once
 

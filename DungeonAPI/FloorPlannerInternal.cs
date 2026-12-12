@@ -20,6 +20,7 @@ public partial class FloorPlanner
   private enum FPTile
   {
     FLOOR,
+
     WALL_TOP,
     WALL_BOTTOM,
     WALL_BOTTOM_LEFT,
@@ -29,6 +30,7 @@ public partial class FloorPlanner
     WALL_EDGE_TOP_RIGHT,
     WALL_EDGE_BOTTOM_LEFT,
     WALL_EDGE_BOTTOM_RIGHT,
+
     CEILING_CENTER,
     CEILING_BOTTOM,
     CEILING_LEFT,
@@ -42,23 +44,42 @@ public partial class FloorPlanner
     CEILING_INNER_BOTTOM_RIGHT,
     CEILING_INNER_TOP_LEFT,
     CEILING_INNER_TOP_RIGHT,
+    CEILING_INNER_LEFT,
+    CEILING_INNER_RIGHT,
+    CEILING_INNER_TOP,
+    CEILING_INNER_BOTTOM,
     CEILING_JOINT_TOP_LEFT,
     CEILING_JOINT_TOP_RIGHT,
     CEILING_JOINT_BOTTOM_LEFT,
     CEILING_JOINT_BOTTOM_RIGHT,
+    CEILING_TEE_LEFT,
+    CEILING_TEE_RIGHT,
+    CEILING_TEE_TOP,
+    CEILING_TEE_BOTTOM,
     CEILING_CAP_LEFT,
     CEILING_CAP_RIGHT,
     CEILING_CAP_TOP,
     CEILING_CAP_BOTTOM,
+    CEILING_RIGHT_AND_TOP_LEFT,
+    CEILING_RIGHT_AND_BOTTOM_LEFT,
+    CEILING_LEFT_AND_TOP_RIGHT,
+    CEILING_LEFT_AND_BOTTOM_RIGHT,
+    CEILING_TOP_AND_BOTTOM_LEFT,
+    CEILING_TOP_AND_BOTTOM_RIGHT,
+    CEILING_BOTTOM_AND_TOP_LEFT,
+    CEILING_BOTTOM_AND_TOP_RIGHT,
+    CEILING_DIAGONAL_BOTTOM_LEFT,
+    CEILING_DIAGONAL_TOP_LEFT,
     CEILING_JUNCTION,
     CEILING_ALL_SIDES,
     CEILING_HORIZONTAL,
     CEILING_VERTICAL,
-    PIT_WALL_HIGH_ALL,
+
     PIT_WALL_HIGH,
     PIT_WALL_LOW,
     PIT_FLOOR_HIGH,
     PIT_FLOOR_LOW,
+
     FLOOR_BORDER_RIGHT,
     FLOOR_BORDER_LEFT,
     FLOOR_BORDER_TOP,
@@ -71,6 +92,7 @@ public partial class FloorPlanner
     FLOOR_BORDER_INNER_TOP_LEFT,
     FLOOR_BORDER_INNER_BOTTOM_RIGHT,
     FLOOR_BORDER_INNER_BOTTOM_LEFT,
+
     PIT_BORDER_RIGHT,
     PIT_BORDER_LEFT,
     PIT_BORDER_TOP,
@@ -83,6 +105,7 @@ public partial class FloorPlanner
     PIT_BORDER_INNER_TOP_LEFT,
     PIT_BORDER_INNER_BOTTOM_RIGHT,
     PIT_BORDER_INNER_BOTTOM_LEFT,
+
     PIT_OVERHANG_RIGHT,
     PIT_OVERHANG_LEFT,
     PIT_OVERHANG_TOP,
@@ -95,8 +118,10 @@ public partial class FloorPlanner
     PIT_OVERHANG_INNER_TOP_LEFT,
     PIT_OVERHANG_INNER_BOTTOM_RIGHT,
     PIT_OVERHANG_INNER_BOTTOM_LEFT,
+
     FACE_WALL_TOP,
     FACE_WALL_BOTTOM,
+
     CARPET_CENTER,
     CARPET_RIGHT,
     CARPET_LEFT,
@@ -110,6 +135,7 @@ public partial class FloorPlanner
     CARPET_INNER_TOP_LEFT,
     CARPET_INNER_BOTTOM_RIGHT,
     CARPET_INNER_BOTTOM_LEFT,
+
     BIG_FLOOR_CENTER,
     BIG_FLOOR_RIGHT,
     BIG_FLOOR_LEFT,
@@ -119,8 +145,13 @@ public partial class FloorPlanner
     BIG_FLOOR_TOP_LEFT,
     BIG_FLOOR_BOTTOM_RIGHT,
     BIG_FLOOR_BOTTOM_LEFT,
-    RAW, // special value indicating we have a raw callback function to select a specific grid from the DungeonMaterial
-    LAST,                       //
+
+    // multi-tile types
+    PIT_WALL_HIGH_ALL,
+    // special value indicating we have a raw callback function to select a specific grid from the DungeonMaterial
+    RAW,
+    // special final enum value
+    LAST,
   }
 
   /// <summary>Internal structure for processing various FPTile types either at the TileIndices level or at the DungeonMaterial level.</summary>
@@ -807,10 +838,10 @@ public partial class FloorPlanner
   {
     FPTile[] tileTypes = Enum.GetValues(typeof(FPTile)) as FPTile[];
     TileProcessor[] tps = new TileProcessor[tileTypes.Length];
-    // raw processor
-    tps[(int)FPTile.RAW]                             = new();
+
     // single tile processors
     tps[(int)FPTile.FLOOR]                           = new();
+
     tps[(int)FPTile.WALL_TOP]                        = new();
     tps[(int)FPTile.WALL_BOTTOM]                     = new();
     tps[(int)FPTile.WALL_BOTTOM_LEFT]                = new();
@@ -833,14 +864,32 @@ public partial class FloorPlanner
     tps[(int)FPTile.CEILING_INNER_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialCEILING_INNER_BOTTOM_RIGHT);
     tps[(int)FPTile.CEILING_INNER_TOP_LEFT]          = new(materialProcessor: ProcessMaterialCEILING_INNER_TOP_LEFT);
     tps[(int)FPTile.CEILING_INNER_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialCEILING_INNER_TOP_RIGHT);
+    tps[(int)FPTile.CEILING_INNER_LEFT]              = new(materialProcessor: ProcessMaterialCEILING_INNER_LEFT);
+    tps[(int)FPTile.CEILING_INNER_RIGHT]             = new(materialProcessor: ProcessMaterialCEILING_INNER_RIGHT);
+    tps[(int)FPTile.CEILING_INNER_TOP]               = new(materialProcessor: ProcessMaterialCEILING_INNER_TOP);
+    tps[(int)FPTile.CEILING_INNER_BOTTOM]            = new(materialProcessor: ProcessMaterialCEILING_INNER_BOTTOM);
     tps[(int)FPTile.CEILING_JOINT_TOP_LEFT]          = new(materialProcessor: ProcessMaterialCEILING_JOINT_TOP_LEFT);
     tps[(int)FPTile.CEILING_JOINT_TOP_RIGHT]         = new(materialProcessor: ProcessMaterialCEILING_JOINT_TOP_RIGHT);
     tps[(int)FPTile.CEILING_JOINT_BOTTOM_LEFT]       = new(materialProcessor: ProcessMaterialCEILING_JOINT_BOTTOM_LEFT);
     tps[(int)FPTile.CEILING_JOINT_BOTTOM_RIGHT]      = new(materialProcessor: ProcessMaterialCEILING_JOINT_BOTTOM_RIGHT);
+    tps[(int)FPTile.CEILING_TEE_LEFT]                = new(materialProcessor: ProcessMaterialCEILING_TEE_LEFT);
+    tps[(int)FPTile.CEILING_TEE_RIGHT]               = new(materialProcessor: ProcessMaterialCEILING_TEE_RIGHT);
+    tps[(int)FPTile.CEILING_TEE_TOP]                 = new(materialProcessor: ProcessMaterialCEILING_TEE_TOP);
+    tps[(int)FPTile.CEILING_TEE_BOTTOM]              = new(materialProcessor: ProcessMaterialCEILING_TEE_BOTTOM);
     tps[(int)FPTile.CEILING_CAP_LEFT]                = new(materialProcessor: ProcessMaterialCEILING_CAP_LEFT);
     tps[(int)FPTile.CEILING_CAP_RIGHT]               = new(materialProcessor: ProcessMaterialCEILING_CAP_RIGHT);
     tps[(int)FPTile.CEILING_CAP_TOP]                 = new(materialProcessor: ProcessMaterialCEILING_CAP_TOP);
     tps[(int)FPTile.CEILING_CAP_BOTTOM]              = new(materialProcessor: ProcessMaterialCEILING_CAP_BOTTOM);
+    tps[(int)FPTile.CEILING_RIGHT_AND_TOP_LEFT]      = new(materialProcessor: ProcessMaterialCEILING_RIGHT_AND_TOP_LEFT);
+    tps[(int)FPTile.CEILING_RIGHT_AND_BOTTOM_LEFT]   = new(materialProcessor: ProcessMaterialCEILING_RIGHT_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.CEILING_LEFT_AND_TOP_RIGHT]      = new(materialProcessor: ProcessMaterialCEILING_LEFT_AND_TOP_RIGHT);
+    tps[(int)FPTile.CEILING_LEFT_AND_BOTTOM_RIGHT]   = new(materialProcessor: ProcessMaterialCEILING_LEFT_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.CEILING_TOP_AND_BOTTOM_LEFT]     = new(materialProcessor: ProcessMaterialCEILING_TOP_AND_BOTTOM_LEFT);
+    tps[(int)FPTile.CEILING_TOP_AND_BOTTOM_RIGHT]    = new(materialProcessor: ProcessMaterialCEILING_TOP_AND_BOTTOM_RIGHT);
+    tps[(int)FPTile.CEILING_BOTTOM_AND_TOP_LEFT]     = new(materialProcessor: ProcessMaterialCEILING_BOTTOM_AND_TOP_LEFT);
+    tps[(int)FPTile.CEILING_BOTTOM_AND_TOP_RIGHT]    = new(materialProcessor: ProcessMaterialCEILING_BOTTOM_AND_TOP_RIGHT);
+    tps[(int)FPTile.CEILING_DIAGONAL_TOP_LEFT]       = new(materialProcessor: ProcessMaterialCEILING_DIAGONAL_TOP_LEFT);
+    tps[(int)FPTile.CEILING_DIAGONAL_BOTTOM_LEFT]    = new(materialProcessor: ProcessMaterialCEILING_DIAGONAL_BOTTOM_LEFT);
     tps[(int)FPTile.CEILING_JUNCTION]                = new(materialProcessor: ProcessMaterialCEILING_JUNCTION);
     tps[(int)FPTile.CEILING_ALL_SIDES]               = new(materialProcessor: ProcessMaterialCEILING_ALL_SIDES);
     tps[(int)FPTile.CEILING_HORIZONTAL]              = new(materialProcessor: ProcessMaterialCEILING_HORIZONTAL);
@@ -849,6 +898,7 @@ public partial class FloorPlanner
     tps[(int)FPTile.PIT_WALL_LOW]                    = new(materialProcessor: ProcessMaterialPIT_WALL_LOW);
     tps[(int)FPTile.PIT_FLOOR_HIGH]                  = new(materialProcessor: ProcessMaterialPIT_FLOOR_HIGH);
     tps[(int)FPTile.PIT_FLOOR_LOW]                   = new(materialProcessor: ProcessMaterialPIT_FLOOR_LOW);
+
     tps[(int)FPTile.FLOOR_BORDER_RIGHT]              = new(materialProcessor: ProcessMaterialFLOOR_BORDER_RIGHT);
     tps[(int)FPTile.FLOOR_BORDER_LEFT]               = new(materialProcessor: ProcessMaterialFLOOR_BORDER_LEFT);
     tps[(int)FPTile.FLOOR_BORDER_TOP]                = new(materialProcessor: ProcessMaterialFLOOR_BORDER_TOP);
@@ -861,6 +911,7 @@ public partial class FloorPlanner
     tps[(int)FPTile.FLOOR_BORDER_INNER_TOP_LEFT]     = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_TOP_LEFT);
     tps[(int)FPTile.FLOOR_BORDER_INNER_BOTTOM_RIGHT] = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_RIGHT);
     tps[(int)FPTile.FLOOR_BORDER_INNER_BOTTOM_LEFT]  = new(materialProcessor: ProcessMaterialFLOOR_BORDER_INNER_BOTTOM_LEFT);
+
     tps[(int)FPTile.PIT_BORDER_RIGHT]                = new(materialProcessor: ProcessMaterialPIT_BORDER_RIGHT);
     tps[(int)FPTile.PIT_BORDER_LEFT]                 = new(materialProcessor: ProcessMaterialPIT_BORDER_LEFT);
     tps[(int)FPTile.PIT_BORDER_TOP]                  = new(materialProcessor: ProcessMaterialPIT_BORDER_TOP);
@@ -873,6 +924,7 @@ public partial class FloorPlanner
     tps[(int)FPTile.PIT_BORDER_INNER_TOP_LEFT]       = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_TOP_LEFT);
     tps[(int)FPTile.PIT_BORDER_INNER_BOTTOM_RIGHT]   = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_BOTTOM_RIGHT);
     tps[(int)FPTile.PIT_BORDER_INNER_BOTTOM_LEFT]    = new(materialProcessor: ProcessMaterialPIT_BORDER_INNER_BOTTOM_LEFT);
+
     tps[(int)FPTile.PIT_OVERHANG_RIGHT]              = new(materialProcessor: ProcessMaterialPIT_OVERHANG_RIGHT);
     tps[(int)FPTile.PIT_OVERHANG_LEFT]               = new(materialProcessor: ProcessMaterialPIT_OVERHANG_LEFT);
     tps[(int)FPTile.PIT_OVERHANG_TOP]                = new(materialProcessor: ProcessMaterialPIT_OVERHANG_TOP);
@@ -885,8 +937,10 @@ public partial class FloorPlanner
     tps[(int)FPTile.PIT_OVERHANG_INNER_TOP_LEFT]     = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_TOP_LEFT);
     tps[(int)FPTile.PIT_OVERHANG_INNER_BOTTOM_RIGHT] = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_RIGHT);
     tps[(int)FPTile.PIT_OVERHANG_INNER_BOTTOM_LEFT]  = new(materialProcessor: ProcessMaterialPIT_OVERHANG_INNER_BOTTOM_LEFT);
+
     tps[(int)FPTile.FACE_WALL_TOP]                   = new(processor: ProcessFACE_WALL_TOP);
     tps[(int)FPTile.FACE_WALL_BOTTOM]                = new(processor: ProcessFACE_WALL_BOTTOM);
+
     tps[(int)FPTile.CARPET_CENTER]                   = new(processor: ProcessCARPET_CENTER);
     tps[(int)FPTile.CARPET_RIGHT]                    = new(processor: ProcessCARPET_RIGHT);
     tps[(int)FPTile.CARPET_LEFT]                     = new(processor: ProcessCARPET_LEFT);
@@ -909,8 +963,13 @@ public partial class FloorPlanner
     tps[(int)FPTile.BIG_FLOOR_TOP_LEFT]              = new(processor: ProcessBIG_FLOOR_TOP_LEFT);
     tps[(int)FPTile.BIG_FLOOR_BOTTOM_RIGHT]          = new(processor: ProcessBIG_FLOOR_BOTTOM_RIGHT);
     tps[(int)FPTile.BIG_FLOOR_BOTTOM_LEFT]           = new(processor: ProcessBIG_FLOOR_BOTTOM_LEFT);
+
     // multi-tile processors
     tps[(int)FPTile.PIT_WALL_HIGH_ALL]               = new(materialProcessor: ProcessMaterialPIT_WALL_HIGH_ALL);
+
+    // raw processor
+    tps[(int)FPTile.RAW]                             = new();
+
     return tps;
   }
 
@@ -953,6 +1012,18 @@ public partial class FloorPlanner
   private static void ProcessMaterialCEILING_INNER_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
     => material.roomCeilingBorderGrid.topRightNubIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
+  private static void ProcessMaterialCEILING_INNER_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.doubleNubsLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_INNER_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.doubleNubsRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_INNER_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.doubleNubsTop.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_INNER_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.doubleNubsBottom.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
   private static void ProcessMaterialCEILING_JOINT_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
     => material.roomCeilingBorderGrid.topLeftWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
@@ -965,6 +1036,18 @@ public partial class FloorPlanner
   private static void ProcessMaterialCEILING_JOINT_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
     => material.roomCeilingBorderGrid.bottomRightWithNub.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
+  private static void ProcessMaterialCEILING_TEE_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderRightNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_TEE_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderLeftNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_TEE_TOP(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderBottomNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_TEE_BOTTOM(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderTopNubBothIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
   private static void ProcessMaterialCEILING_CAP_LEFT(int index, DungeonMaterial material, bool needsInit)
     => material.roomCeilingBorderGrid.leftCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
@@ -976,6 +1059,36 @@ public partial class FloorPlanner
 
   private static void ProcessMaterialCEILING_CAP_BOTTOM(int index, DungeonMaterial material, bool needsInit)
     => material.roomCeilingBorderGrid.bottomCapIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_RIGHT_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderRightNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_RIGHT_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderRightNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_LEFT_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderLeftNubTopIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_LEFT_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderLeftNubBottomIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_TOP_AND_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderTopNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_TOP_AND_BOTTOM_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderTopNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_BOTTOM_AND_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderBottomNubLeftIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_BOTTOM_AND_TOP_RIGHT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.borderBottomNubRightIndices.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_DIAGONAL_BOTTOM_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.diagonalNubsTopRightBottomLeft.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
+
+  private static void ProcessMaterialCEILING_DIAGONAL_TOP_LEFT(int index, DungeonMaterial material, bool needsInit)
+    => material.roomCeilingBorderGrid.diagonalNubsTopLeftBottomRight.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);
 
   private static void ProcessMaterialCEILING_JUNCTION(int index, DungeonMaterial material, bool needsInit)
     => material.roomCeilingBorderGrid.quadNubs.AddUnique(index, weight: _ActiveWeight, clearFirst: needsInit);

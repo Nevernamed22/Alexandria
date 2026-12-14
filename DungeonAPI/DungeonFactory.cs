@@ -13,6 +13,12 @@ namespace Alexandria.DungeonAPI
 {
     public static class DungeonFactory
     {
+        /// <summary>Special tileset indicating a modded floor created by Floor API</summary>
+        public const ValidTilesets MODDEDGEON = (ValidTilesets)(1 << 30); // (1 << 30) == 1073741824
+
+        /// <summary>Internal variable holding the current floor's DungeonFactoryData, mostly for use by patches.</summary>
+        internal static DungeonFactoryData _CurrentDFD = null;
+
         private static Dictionary<string, DungeonFactoryData> CustomRegisteredDungeons = new Dictionary<string, DungeonFactoryData>();
 
         /// <summary>
@@ -105,6 +111,26 @@ namespace Alexandria.DungeonAPI
             public int masterRoundID = -1;
             public bool stripPlayerOnArrival;
             public GameLevelDefinition levelDefinition;
+
+            //Custom settings for modded floors
+            /// <summary>If true, prevents Wall Mimics from spawning anywhere on the floor.</summary>
+            public bool preventWallMimics;
+            /// <summary>If true, prevents enemies from dropping casings or other rewards on death.</summary>
+            public bool preventEnemyRewards;
+            /// <summary>If true, prevents chests or pickups from spawning upon clearing a room.</summary>
+            public bool preventRoomClearRewards;
+            /// <summary>If true, prevents procedural room injections (e.g., shrine rooms) anywhere on the floor.</summary>
+            public bool preventProceduralRoomInjections;
+            /// <summary>If true, prevents teleporters from being procedurally placed anywhere on the floor (teleporters may still be manually placed).</summary>
+            public bool preventProceduralTeleporters;
+            /// <summary>If true, the Resourceful Rat will not attempt to steal any grounded items on the floor.</summary>
+            public bool preventRatTheft;
+            /// <summary>If true, prevents floor generations from randomly replacing enemies in rooms (e.g., Nitras in the Mines)</summary>
+            public bool preventEnemyInjections;
+            /// <summary>If true, the map screen will be completely black on this floor.</summary>
+            public bool disableMap;
+            /// <summary>If true, the minimap will be permanently disabled on this floor.</summary>
+            public bool disableMinimap;
 
             /// <summary>The vanilla Dungeon the custom Dungeon is based off of. Can be any of the 10 main, implemented Gungeon floor tilesets -- any unimplemeted or modded tileset will raise an exception.</summary>
             public GlobalDungeonData.ValidTilesets baseDungeon;
@@ -349,6 +375,7 @@ namespace Alexandria.DungeonAPI
             static bool Prefix(string name, ref Dungeon __result)
             {
                 Debug.Log($"ALEXANDRIA - DungeonFactory: Loading Dungeon '{name}'");
+                _CurrentDFD = null; // unset in case of failure
                 if (CustomRegisteredDungeons.ContainsKey(name))
                 {
                     Debug.Log($"ALEXANDRIA - DungeonFactory: Dungeon '{name}' corresponds to a custom dungeon registered with Alexandria.");
@@ -376,6 +403,8 @@ namespace Alexandria.DungeonAPI
                           dungeon.tileIndices = data._cachedFloorPlan._tileIndices;
                           dungeon.roomMaterialDefinitions = data._cachedFloorPlan._allMaterials;
                         }
+                        // Apply the MODDEDGEON tileset id so our patches can affect the floor
+                        dungeon.tileIndices.tilesetId = MODDEDGEON;
                     }
                     catch (Exception e)
                     {
@@ -383,6 +412,7 @@ namespace Alexandria.DungeonAPI
                     }
                     if (!dungeon) return true; // fall back on original method
 
+                    _CurrentDFD = data; // set _CurrentDFD so our patches can detect custom floor settings
                     __result = dungeon;
                     return false; // skip original method
 

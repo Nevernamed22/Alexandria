@@ -1,10 +1,13 @@
 using Dungeonator;
 using HarmonyLib;
+using MonoMod.Cil;
+using Mono.Cecil.Cil;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using Alexandria.Misc;
 
 using static Alexandria.DungeonAPI.DungeonFactory;
 using static GlobalDungeonData; // ValidTilesets
@@ -17,6 +20,8 @@ namespace Alexandria.DungeonAPI
     {
         /// <summary>The DungeonFactoryData for the currently-active floor holding all of the custom MODDEDGEON settings.</summary>
         private static DungeonFactoryData DFD => DungeonFactory._CurrentDFD;
+
+        private static List<AGDEnemyReplacementTier> _CachedVanillaEnemyReplacements = null;
 
         /// <summary>Prevent wall mimcs from spawning</summary>
         [HarmonyPatch(typeof(Dungeon), nameof(Dungeon.PlaceWallMimics))]
@@ -75,12 +80,26 @@ namespace Alexandria.DungeonAPI
                 __result = false;
         }
 
-        /// <summary>Prevent the floor from randomly replacing enemies in rooms.</summary>
+        /// <summary>Sets up custom enemy injections for the current floor.</summary>
         [HarmonyPatch(typeof(Dungeon), nameof(Dungeon.HandleAGDInjection))]
         [HarmonyPrefix]
-        private static bool DungeonHandleAGDInjectionPrefix(Dungeon __instance)
+        private static void DungeonHandleAGDInjectionPrefix(Dungeon __instance)
         {
-            return DFD == null || !DFD.preventEnemyInjections;
+            if (DFD == null || DFD.customEnemyInjections == null || DFD.customEnemyInjections.Count == 0)
+                return;
+            _CachedVanillaEnemyReplacements = GameManager.Instance.EnemyReplacementTiers;
+            GameManager.Instance.EnemyReplacementTiers = DFD.customEnemyInjections;
+        }
+
+        /// <summary>Restores vanilla enemy injections after the current floor's replacements have been done.</summary>
+        [HarmonyPatch(typeof(Dungeon), nameof(Dungeon.HandleAGDInjection))]
+        [HarmonyPostfix]
+        private static void DungeonHandleAGDInjectionPostfix(Dungeon __instance)
+        {
+            if (_CachedVanillaEnemyReplacements == null)
+                return;
+            GameManager.Instance.EnemyReplacementTiers = _CachedVanillaEnemyReplacements;
+            _CachedVanillaEnemyReplacements = null;
         }
 
         /// <summary>Don't show stuff on the main map.</summary>
@@ -101,6 +120,41 @@ namespace Alexandria.DungeonAPI
                 __result = Minimap.MinimapDisplayMode.NEVER;
         }
 
+        /// <summary>Enable loading custom BossFloorEntries for modded floors.</summary>
+        [HarmonyPatch(typeof(BossManager), nameof(BossManager.GetBossDataForFloor))]
+        [HarmonyPostfix]
+        private static void BossManagerGetBossDataForFloorPostfix(Dungeon __instance, ValidTilesets targetTileset, ref BossFloorEntry __result)
+        {
+            if (targetTileset == DungeonFactory.MODDEDGEON && DFD != null && DFD.customBossFloorEntry != null)
+                __result = DFD.customBossFloorEntry;
+        }
+
+        /// <summary>Allow override bosses (e.g., Door Lord) on modded floors.</summary>
+        [HarmonyPatch(typeof(OverrideBossFloorEntry), nameof(OverrideBossFloorEntry.GlobalPrereqsValid))]
+        [HarmonyPrefix]
+        private static void OverrideBossFloorEntryGlobalPrereqsValidPostfix(OverrideBossFloorEntry __instance, ref ValidTilesets targetTileset)
+        {
+            if (DFD != null && DFD.allowOverrideBosses)
+                targetTileset = DungeonFactory.MODDEDGEON;
+        }
+
+        /// <summary>Allow modded floors to override the chances of Confirmed replacing random enemies.</summary>
+        [HarmonyPatch(typeof(Dungeon), nameof(Dungeon.FloorReached))]
+        [HarmonyILManipulator]
+        private static void DungeonFloorReachedPatchIL(ILContext il)
+        {
+            ILCursor cursor = new ILCursor(il);
+            if (!cursor.TryGotoNext(MoveType.After, instr => instr.MatchLdfld<RewardManager>(nameof(RewardManager.FacelessChancePerFloor))))
+                return;
+            cursor.CallPrivate(typeof(ModdedgeonPatches), nameof(GetOverrideConfirmedChance));
+        }
+
+        private static float GetOverrideConfirmedChance(float originalChance)
+        {
+          if (DFD != null && DFD.confirmedReplacementChance >= 0.0f)
+            return Mathf.Min(DFD.confirmedReplacementChance, 1.0f);
+          return originalChance;
+        }
     }
 }
 

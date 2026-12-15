@@ -19,6 +19,9 @@ namespace Alexandria.DungeonAPI
         /// <summary>Internal variable holding the current floor's DungeonFactoryData, mostly for use by patches.</summary>
         internal static DungeonFactoryData _CurrentDFD = null;
 
+        /// <summary>Variable holding the name of the currently-active custom dungeon, if registered.</summary>
+        public static string CurrentDungeon => (_CurrentDFD != null) ? _CurrentDFD.dungeonKey : string.Empty;
+
         private static Dictionary<string, DungeonFactoryData> CustomRegisteredDungeons = new Dictionary<string, DungeonFactoryData>();
 
         /// <summary>
@@ -113,6 +116,13 @@ namespace Alexandria.DungeonAPI
             public GameLevelDefinition levelDefinition;
 
             //Custom settings for modded floors
+            /// <summary>
+            /// Determines how "deep" the floor is in the Gungeon. Can be used for a variety of items / effects that check how far the player has progressed in a run.
+            /// The default floorDepth of -1 automatically assigns a depth to the floor equal to (GameManager.Instance.nextLevelIndex - 0.5f);
+            /// </summary>
+            public float floorDepth = -1f;
+            /// <summary>Determines the chance of a Confirmed replacing at least one enemy on the floor. A value less than 0 uses the base game's chance of 0.05.</summary>
+            public float confirmedReplacementChance = -1f;
             /// <summary>If true, prevents Wall Mimics from spawning anywhere on the floor.</summary>
             public bool preventWallMimics;
             /// <summary>If true, prevents enemies from dropping casings or other rewards on death.</summary>
@@ -125,12 +135,19 @@ namespace Alexandria.DungeonAPI
             public bool preventProceduralTeleporters;
             /// <summary>If true, the Resourceful Rat will not attempt to steal any grounded items on the floor.</summary>
             public bool preventRatTheft;
-            /// <summary>If true, prevents floor generations from randomly replacing enemies in rooms (e.g., Nitras in the Mines)</summary>
-            public bool preventEnemyInjections;
-            /// <summary>If true, the map screen will be completely black on this floor.</summary>
+            /// <summary>
+            /// If true, the map screen will be completely black on this floor.
+            /// As this just hides the map renderer without preventing, e.g., teleporter interactions, it is recommended to also set preventProceduralTeleporters when using this option.
+            /// </summary>
             public bool disableMap;
             /// <summary>If true, the minimap will be permanently disabled on this floor.</summary>
             public bool disableMinimap;
+            /// <summary>If true, allows override bosses on this floor (in vanilla Gungeon, this just means the Door Lord).</summary>
+            public bool allowOverrideBosses;
+            /// <summary>If non-null, uses a custom BossFloorEntry for this floor.</summary>
+            public BossFloorEntry customBossFloorEntry;
+            /// <summary>If non-null and non-empty, uses custom AGDEnemyReplacementTier injections for this floor.</summary>
+            public List<AGDEnemyReplacementTier> customEnemyInjections;
 
             /// <summary>The vanilla Dungeon the custom Dungeon is based off of. Can be any of the 10 main, implemented Gungeon floor tilesets -- any unimplemeted or modded tileset will raise an exception.</summary>
             public GlobalDungeonData.ValidTilesets baseDungeon;
@@ -195,6 +212,27 @@ namespace Alexandria.DungeonAPI
               };
             }
         }
+
+        /// <summary>Returns the depth of the current floor, representing how deep the player is into the Gungeon.</summary>
+        public static float CurrentFloorDepth()
+        {
+          if (_CurrentDFD != null && _CurrentDFD.floorDepth >= 0)
+              return _CurrentDFD.floorDepth;
+          return GameManager.Instance.Dungeon.tileIndices.tilesetId switch {
+              ValidTilesets.CASTLEGEON    => 1.0f,
+              ValidTilesets.SEWERGEON     => 1.5f,
+              ValidTilesets.GUNGEON       => 2.0f,
+              ValidTilesets.CATHEDRALGEON => 2.5f,
+              ValidTilesets.MINEGEON      => 3.0f,
+              ValidTilesets.RATGEON       => 3.5f,
+              ValidTilesets.CATACOMBGEON  => 4.0f,
+              ValidTilesets.OFFICEGEON    => 4.5f,
+              ValidTilesets.FORGEGEON     => 5.0f,
+              ValidTilesets.HELLGEON      => 6.0f,
+              _                           => GameManager.Instance.nextLevelIndex - 0.5f, // a sane default value for modded floors
+          };
+        }
+
         private static Dungeon BuildLoadCustomDungeon(DungeonFactoryData data, Dungeon templateDungeon)
         {
             Dungeon MinesDungeonPrefab = DungeonDatabase.GetOrLoadByName(PrefabNameForTileset(GlobalDungeonData.ValidTilesets.MINEGEON));

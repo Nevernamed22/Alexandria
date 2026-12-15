@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 
+using Alexandria.DungeonAPI;
+
 namespace Alexandria.Misc
 {
     public static class ChamberGunAPI
@@ -229,14 +231,17 @@ namespace Alexandria.Misc
             if (GameManager.Instance.IsLoadingLevel || !GameManager.Instance.Dungeon)
             {
                 Debug.LogError($"Alexandria - ChamberGunAPI: Tried to get the tileset on a dungeon that was still loading, or null, so the Keep was chosen as a fallback.");
-                return GlobalDungeonData.ValidTilesets.CASTLEGEON;
+                return FallbackTileset;
             }
             if (GameManager.Instance.Dungeon.tileIndices == null)
             {
                 Debug.LogError($"Alexandria - ChamberGunAPI: Tried to get the tileset on a dungeon with NULL tile indeces (like a past), so the Keep was chosen as a fallback.");
-                return GlobalDungeonData.ValidTilesets.CASTLEGEON;
+                return FallbackTileset;
             }
-            return GameManager.Instance.Dungeon.tileIndices.tilesetId;
+            GlobalDungeonData.ValidTilesets currentTileset = GameManager.Instance.Dungeon.tileIndices.tilesetId;
+            if (currentTileset == DungeonFactory.MODDEDGEON)
+                return FallbackTileset; // TODO: eventually, Floor API floors should be able to support their own chamber gun form. For now, we just use the fallback tileset.
+            return currentTileset;
         } //Returns the Tileset of the current floor
         private bool PlayerHasValidMasterRoundForTileset(PlayerController player, int t)
         {
@@ -373,6 +378,9 @@ namespace Alexandria.Misc
             List<ChamberGunData> validSortedData = ReOrderList(rawData);
             if (hyperDebugMode) ETGModConsole.Log($"Valid Sorted Data count: {validSortedData.Count}");
 
+            if (validSortedData.Count == 0)
+              return (int)FallbackTileset; // no valid forms, fall back to keep
+
             //Determines what form the gun is currently in by iterating through all the valid forms and seeing which ones line up
             int selectedIteration = -1;
             for (int i = 0; i < validSortedData.Count(); i++)
@@ -435,6 +443,9 @@ namespace Alexandria.Misc
 
         public bool RefillsOnFloorChange = true;
         public bool JustActiveReloaded;
+
+        /// <summary>A fallback tileset for when we can't otherwise get a Chamber Gun form</summary>
+        private static GlobalDungeonData.ValidTilesets FallbackTileset = GlobalDungeonData.ValidTilesets.CASTLEGEON;
 
         public static List<ChamberGunData> floorFormeDatas;
         public class ChamberGunData
